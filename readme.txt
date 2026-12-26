@@ -4,7 +4,7 @@ Donate link: https://wpbens.com/plugins/filter-plus/
 Tags: woocommerce product filter, product filter, ajax product filter, post filter, woocommerce filter
 Requires at least: 5.8
 Tested up to: 7.0
-Stable tag: 1.1.50
+Stable tag: 1.1.51
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -203,6 +203,13 @@ Post in the [WordPress.org support forum](https://wordpress.org/support/plugin/f
 5. Elementor widget settings for layout, filters and styling.
 
 == Changelog ==
+
+= 1.1.51 (December 26, 2026) =
+* Tweak: Admin banner now promotes SocialHub (auto post to social media) instead of the Filter Plus Pro 50% discount.
+* Tweak: Filter set exports now identify custom fields by label and field name, so imports select the right Filter Options on another site.
+* Fix: Price, rating, stock and custom field filters now work together instead of replacing each other.
+* Fix: The filter for products not on sale did not exclude sale products.
+* Fix: Saved Custom Field List selections no longer point to the wrong field after a Filter Option is added or deleted. Existing shortcodes and widgets are converted automatically.
 
 = 1.1.50 (November 20, 2026) =
 * New: Gutenberg blocks get a drag & drop "Filter Order" list (Pro), like the Elementor widget: drag rows or use the arrow buttons, with "Reset to default order". Without Pro the panel shows an upgrade notice.

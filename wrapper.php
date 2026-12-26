@@ -27,7 +27,7 @@ Class Wrapper {
 		\FilterPlus\Base\Enqueue::instance()->init();
 		// Deactivation Feedback
 		\FilterPlus\Core\Admin\DeactivationFeedback::instance()->init();
-		// Pro discount banner (admin, only while Pro is inactive)
+		// SocialHub promo banner (admin)
 		if ( is_admin() ) {
 			\FilterPlus\Base\PromoBanner::instance()->init();
 		}
