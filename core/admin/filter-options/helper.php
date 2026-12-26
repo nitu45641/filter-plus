@@ -13,6 +13,8 @@ class Helper {
 
 	use Singleton;
 
+	const LEGACY_MAP = 'filter_plus_legacy_option_ids';
+
 	/**
 	 * Get Filter Options
 	 *
@@ -53,7 +55,8 @@ class Helper {
                     array_push($filter_opt,$single_options);
                 }
                 else if( $type == $value->type ){
-                    $filter_opt[$key] = $value->label ;
+                    // Keyed by post ID, so a saved selection stays right when options are added or deleted.
+                    $filter_opt[ $value->ID ] = $value->label ;
                 }
 			}
 		}
@@ -267,15 +270,104 @@ class Helper {
 	public static function get_filter_option_list($keys,$filter_type='custom_field') {
 		$result_arr = array();
 		$fields	= self::get_filter_options(-1);
-		$accepted_keys = array_map( 'trim', explode( ',', (string) $keys ) );
+		$accepted_ids = self::to_option_ids( $keys );
 
-		foreach ($fields as $index => $value ) {
-			if ( in_array($index,$accepted_keys)) {
-				$result_arr[]=$value;
+		foreach ( $fields as $value ) {
+			if ( in_array( (string) $value['ID'], $accepted_ids, true ) ) {
+				$result_arr[] = $value;
 			}
 		}
 
 		return $result_arr;
+	}
+
+	/**
+	 * Option IDs, newest first: the order the pickers used when a selection
+	 * was saved as a list position (up to 1.1.50).
+	 *
+	 * @return int[]
+	 */
+	public static function option_ids() {
+		return array_map( 'absint', wp_list_pluck( self::get_filter_options( -1 ), 'ID' ) );
+	}
+
+	/**
+	 * Position => option ID map for selections saved up to 1.1.50.
+	 *
+	 * Stored once, on the first request after the update, so old shortcodes and
+	 * widgets keep showing the same fields when options are added or deleted later.
+	 *
+	 * @return int[]
+	 */
+	public static function legacy_option_ids() {
+		$map = get_option( self::LEGACY_MAP, null );
+		if ( ! is_array( $map ) ) {
+			$map = self::option_ids();
+			update_option( self::LEGACY_MAP, $map );
+		}
+
+		return $map;
+	}
+
+	/**
+	 * Convert a saved Custom Field List to filter option IDs.
+	 *
+	 * Old list positions become IDs, IDs of deleted options are dropped and meta
+	 * keys (free version) are kept as they are.
+	 *
+	 * @param string|array $keys   Comma separated string or array.
+	 * @param int[]|null   $legacy Position => ID map, defaults to this site's own.
+	 * @return string[]
+	 */
+	public static function to_option_ids( $keys, $legacy = null ) {
+		$keys     = is_array( $keys ) ? $keys : explode( ',', (string) $keys );
+		$keys     = array_filter( array_map( 'trim', array_map( 'strval', $keys ) ), 'strlen' );
+		$existing = self::option_ids();
+		$legacy   = is_array( $legacy ) ? $legacy : self::legacy_option_ids();
+		$ids      = array();
+
+		foreach ( $keys as $key ) {
+			if ( ! ctype_digit( $key ) ) {
+				$ids[] = $key;
+				continue;
+			}
+			$id = (int) $key;
+			if ( ! in_array( $id, $existing, true ) ) {
+				$id = isset( $legacy[ $id ] ) ? (int) $legacy[ $id ] : 0;
+			}
+			if ( in_array( $id, $existing, true ) ) {
+				$ids[] = (string) $id;
+			}
+		}
+
+		return array_values( array_unique( $ids ) );
+	}
+
+	/**
+	 * Replace the Custom Field List in a filter set's shortcode and form values.
+	 *
+	 * @param array    $set     Filter set with 'shortcode' and 'params'.
+	 * @param callable $convert Gets the saved list, returns the new one as an array.
+	 * @return array
+	 */
+	public static function convert_set_options( $set, $convert ) {
+		if ( ! empty( $set['params'] ) && is_array( $set['params'] ) && isset( $set['params']['custom_field_list'] ) ) {
+			$value = $set['params']['custom_field_list'];
+			if ( array() !== $value && '' !== $value ) {
+				$list                              = call_user_func( $convert, $value );
+				$set['params']['custom_field_list'] = is_array( $value ) ? $list : implode( ',', $list );
+			}
+		}
+
+		$set['shortcode'] = preg_replace_callback(
+			'/(\scustom_field_list=)("|\')([^"\']*)\2/',
+			static function ( $m ) use ( $convert ) {
+				return '' === trim( $m[3] ) ? $m[0] : $m[1] . $m[2] . implode( ',', call_user_func( $convert, $m[3] ) ) . $m[2];
+			},
+			(string) $set['shortcode']
+		);
+
+		return $set;
 	}
 
 }

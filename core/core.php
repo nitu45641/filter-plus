@@ -23,6 +23,8 @@ class Core {
     public function init() {
       // Filter Set CPT (saved shortcode presets) - needed on every request, not admin-only.
       add_action( 'init', array( '\FilterPlus\Core\Admin\FilterSets\Helper', 'register_post_type' ) );
+      // Remember which option each old list position meant, before any option is added or deleted.
+      add_action( 'init', array( '\FilterPlus\Core\Admin\FilterOptions\Helper', 'legacy_option_ids' ) );
 
       if ( is_admin() ) {
 

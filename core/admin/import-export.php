@@ -98,6 +98,11 @@ class ImportExport {
 			}
 		} else {
 			$data['filter_sets'] = array();
+			// IDs differ between sites: list the options so the import can match them by label and field.
+			$data['set_options'] = array();
+			foreach ( OptionHelper::get_filter_options( -1 ) as $option ) {
+				$data['set_options'][ (string) $option['ID'] ] = $this->option_signature( $option['label'], $option['custom_field_list'] );
+			}
 			foreach ( SetHelper::get_filter_sets( -1 ) as $set ) {
 				$data['filter_sets'][] = array(
 					'name'      => (string) $set['name'],
@@ -148,7 +153,7 @@ class ImportExport {
 			$this->back( $back, array( 'fp_ie' => 'empty' ) );
 		}
 
-		$result = 'sets' === $what ? $this->import_sets( $data[ $key ] ) : $this->import_options( $data[ $key ] );
+		$result = 'sets' === $what ? $this->import_sets( $data[ $key ], isset( $data['set_options'] ) && is_array( $data['set_options'] ) ? $data['set_options'] : null ) : $this->import_options( $data[ $key ] );
 		$this->back( $back, array( 'fp_ie' => 'done', 'added' => $result['added'], 'skipped' => $result['skipped'] ) );
 	}
 
@@ -194,12 +199,14 @@ class ImportExport {
 	}
 
 	/**
-	 * @param array $rows Exported filter sets.
+	 * @param array      $rows        Exported filter sets.
+	 * @param array|null $set_options Exported option ID => signature, null in files made up to 1.1.50.
 	 * @return array{added:int,skipped:int}
 	 */
-	private function import_sets( $rows ) {
+	private function import_sets( $rows, $set_options = null ) {
 		$added    = 0;
 		$skipped  = 0;
+		$convert  = $this->option_converter( $set_options );
 		$existing = array();
 		foreach ( SetHelper::get_filter_sets( -1 ) as $set ) {
 			$existing[] = strtolower( $set['name'] ) . '|' . $set['shortcode'];
@@ -210,6 +217,9 @@ class ImportExport {
 			$type      = isset( $row['type'] ) ? sanitize_key( $row['type'] ) : '';
 			$shortcode = isset( $row['shortcode'] ) ? sanitize_text_field( $row['shortcode'] ) : '';
 			$params    = isset( $row['params'] ) && is_array( $row['params'] ) ? $this->clean_params( $row['params'] ) : array();
+			$converted = OptionHelper::convert_set_options( array( 'shortcode' => $shortcode, 'params' => $params ), $convert );
+			$shortcode = $converted['shortcode'];
+			$params    = $converted['params'];
 			$sig       = strtolower( $name ) . '|' . $shortcode;
 
 			// Shortcode must be one of ours, matching its type.
@@ -228,6 +238,54 @@ class ImportExport {
 		}
 
 		return array( 'added' => $added, 'skipped' => $skipped );
+	}
+
+	/**
+	 * Identifies a filter option across sites.
+	 *
+	 * @param string $label Option label.
+	 * @param string $field Meta key.
+	 * @return string
+	 */
+	private function option_signature( $label, $field ) {
+		return strtolower( sanitize_text_field( (string) $label ) ) . '|' . sanitize_text_field( (string) $field );
+	}
+
+	/**
+	 * Converter from the custom field selection in an import file to option IDs on this site.
+	 *
+	 * @param array|null $set_options Exported option ID => signature.
+	 * @return callable
+	 */
+	private function option_converter( $set_options ) {
+		if ( null === $set_options ) {
+			// Older files hold list positions: read them against the options on this site.
+			$current = OptionHelper::option_ids();
+			return static function ( $keys ) use ( $current ) {
+				return OptionHelper::to_option_ids( $keys, $current );
+			};
+		}
+
+		$here = array();
+		foreach ( OptionHelper::get_filter_options( -1 ) as $option ) {
+			$here[ $this->option_signature( $option['label'], $option['custom_field_list'] ) ] = (string) $option['ID'];
+		}
+
+		return static function ( $keys ) use ( $set_options, $here ) {
+			$ids = array();
+			foreach ( is_array( $keys ) ? $keys : explode( ',', (string) $keys ) as $key ) {
+				$key = trim( (string) $key );
+				if ( '' === $key ) {
+					continue;
+				}
+				if ( ! ctype_digit( $key ) ) {
+					$ids[] = $key; // meta key (free version)
+				} elseif ( isset( $set_options[ $key ] ) && is_string( $set_options[ $key ] ) && isset( $here[ $set_options[ $key ] ] ) ) {
+					$ids[] = $here[ $set_options[ $key ] ];
+				}
+			}
+			return $ids;
+		};
 	}
 
 	/**

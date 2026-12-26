@@ -290,8 +290,7 @@ class Actions {
 			}
 
 			if (!empty($all_list)) {
-				// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- Required for custom field filtering
-				$args['meta_query'] = $all_list;
+				$args = $this->add_meta_clause( $args, $all_list );
 			}
 		}
 
@@ -424,19 +423,34 @@ class Actions {
 	}
 
 	/**
+	 * Add a meta query clause that must match together with the ones already set,
+	 * so filters such as price, rating and stock combine instead of replacing each other.
+	 *
+	 * @param array $args   WP_Query args.
+	 * @param array $clause Single meta clause or a group of clauses.
+	 * @return array
+	 */
+	private function add_meta_clause( $args, $clause ) {
+		if ( empty( $args['meta_query'] ) || ! is_array( $args['meta_query'] ) ) {
+			// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- Required for product and custom field filtering
+			$args['meta_query'] = array( 'relation' => 'AND' );
+		}
+		$args['meta_query'][] = $clause;
+
+		return $args;
+	}
+
+	/**
 	 * Filter by stock
 	 *
 	 * @return array
 	 */
 	public function product_on_stock( $param , $args ) {
 		if(!empty($param['stock'])){
-			// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- Required for stock status filtering
-			$args['meta_query'] =array(
-                array(
-                   'key'     => '_stock_status',
-                   'value'   => $param['stock'],
-				)
-			);
+			$args = $this->add_meta_clause( $args, array(
+				'key'   => '_stock_status',
+				'value' => $param['stock'],
+			) );
 		}
 
 		return $args;
@@ -455,7 +469,7 @@ class Actions {
 			$args['post__in'] = wc_get_product_ids_on_sale();
 		}
 		else if($param['on_sale'] == "false" ){
-			$args['post__not__in'] = wc_get_product_ids_on_sale();
+			$args['post__not_in'] = wc_get_product_ids_on_sale();
 		}
 
 		return $args;
@@ -551,15 +565,12 @@ class Actions {
 	public function product_reviews( $param , $args ) {
 		if(!empty($param['rating'])){
 			$star = (int) $param['rating'];
-			// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- Required for rating filtering
-			$args['meta_query'] = array(
-				array(
-					'key'     => '_wc_average_rating',
-					'value'   => array( $star, $star + 0.99 ),
-					'compare' => 'BETWEEN',
-					'type'    => 'DECIMAL(3,2)',
-				),
-			);
+			$args = $this->add_meta_clause( $args, array(
+				'key'     => '_wc_average_rating',
+				'value'   => array( $star, $star + 0.99 ),
+				'compare' => 'BETWEEN',
+				'type'    => 'DECIMAL(3,2)',
+			) );
 		}
 
 		return $args;
@@ -592,16 +603,13 @@ class Actions {
 	public function product_min_max_price( $param , $args ) {
 		$price_range_active = isset( $param['price_range'] ) && filter_var( $param['price_range'], FILTER_VALIDATE_BOOLEAN );
 		if ( $price_range_active && ! empty( $param['min'] ) && ! empty( $param['max'] ) ) {
-			// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- Required for price range filtering
-			$args['meta_query'] = array(
-				array(
-					'key'       => '_price',
-					'value'     => array( $param['min'], $param['max'] ),
-					'compare'   => 'BETWEEN',
-					// DECIMAL keeps cents: NUMERIC casts to a whole number, so 5.50 matched a max of 5.
-					'type'      => 'DECIMAL(10,2)'
-				),
-			);
+			$args = $this->add_meta_clause( $args, array(
+				'key'     => '_price',
+				'value'   => array( $param['min'], $param['max'] ),
+				'compare' => 'BETWEEN',
+				// DECIMAL keeps cents: NUMERIC casts to a whole number, so 5.50 matched a max of 5.
+				'type'    => 'DECIMAL(10,2)',
+			) );
 		}
 
 		return $args;

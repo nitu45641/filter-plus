@@ -133,13 +133,19 @@ class Helper {
 
 		$params = get_post_meta( $post->ID, 'params', true );
 
-		return array(
+		$set = array(
 			'ID'        => $post->ID,
 			'name'      => $post->post_title,
 			'type'      => get_post_meta( $post->ID, 'filter_type', true ),
 			// sets saved before filter_order reached the shortcode builder only kept it in params
 			'shortcode' => self::sync_filter_order( get_post_meta( $post->ID, 'shortcode', true ), $params ),
 			'params'    => is_array( $params ) ? $params : array(),
+		);
+
+		// sets saved up to 1.1.50 keep the custom fields as list positions
+		return \FilterPlus\Core\Admin\FilterOptions\Helper::convert_set_options(
+			$set,
+			array( '\FilterPlus\Core\Admin\FilterOptions\Helper', 'to_option_ids' )
 		);
 	}
 
