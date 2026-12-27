@@ -41,6 +41,8 @@ class Core {
       }
 
       \FilterPlus\Core\Frontend\Shortcodes::instance()->init();
+      // Attribute sidebar with multi-select filters: [filter_plus_sidebar]
+      \FilterPlus\Core\Frontend\AttributeSidebar::instance()->init();
 
       // Filter Set live preview: renders the real shortcode on a bare front-end page for the admin iframe.
       \FilterPlus\Core\Admin\FilterSets\Preview::instance()->init();
