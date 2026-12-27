@@ -3118,7 +3118,7 @@ ul.sub_categories.wrap-sub-cats.fp-open {
 	position: absolute;
 	top: 0;
 	height: 100%;
-	background-color: #3264fe;
+	background-color: var(--filter-price-range, #3264fe);
 	border-radius: 2px;
 	transition: all 0.2s ease;
 }
@@ -3129,7 +3129,7 @@ ul.sub_categories.wrap-sub-cats.fp-open {
 	width: 18px;
 	height: 18px;
 	background-color: #fff;
-	border: 2px solid #3264fe;
+	border: 2px solid var(--filter-price-range, #3264fe);
 	border-radius: 50%;
 	cursor: pointer;
 	transform: translate(-50%, -50%);
