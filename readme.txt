@@ -210,7 +210,7 @@ Post in the [WordPress.org support forum](https://wordpress.org/support/plugin/f
 
 = Unreleased =
 * New: `[filter_plus_sidebar]` shortcode: a product grid beside an attribute filter with color swatches, size buttons, checkboxes, live counts and shareable filter links.
-* New: Attribute Filter Template option (Button, Checkbox, Radio, Dropdown) for every Woo template, in the shortcode builder, Gutenberg block, Elementor and Bricks widgets. Checkbox allows several values at once.
+* New: Attribute Filter Template option for every Woo template: Button (free), Checkbox, Radio and Dropdown (Pro), in the shortcode builder, Gutenberg block, Elementor and Bricks widgets. Checkbox allows several values at once.
 * Fix: A custom Attribute Label was repeated on every attribute section. With several attributes it now shows once, above sections named after each attribute.
 * Fix: The attribute filter was empty in Pro templates 4, 5, 6 and 7.
 

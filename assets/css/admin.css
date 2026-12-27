@@ -350,7 +350,8 @@ button.button-primary:focus {
 	min-height: 40px !important;
 }
 .input-section select, .wp-core-ui select {
-	padding: 4px 25px 4px 20px !important;
+	padding: 0 25px 0 20px !important;
+	line-height: 38px !important; /* 40px height minus borders: keeps the text vertically centred */
 	border: 1px solid #E6E6E6 !important;
 	font-size: 13px !important;
 	border-radius: 4px !important;
