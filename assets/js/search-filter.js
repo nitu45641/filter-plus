@@ -1560,7 +1560,10 @@
 					}
 				}
 			}
-			if (!clear_all) {
+			if (isApplyMode && $parent.hasClass('range-slider')) {
+				// Apply button mode: the price is filtered when Apply is clicked.
+				show_selected_data(selected_param({}));
+			} else if (!clear_all) {
 				get_products();
 			}
 			reset_button.fadeOut();
