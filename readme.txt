@@ -130,6 +130,10 @@ Filter Plus shows a complete **filter + results layout**: the filter panel on on
    * **Gutenberg:** add the **Woo Filter** block.
 4. Publish the page and test the filters on the front end.
 
+= Attribute sidebar =
+
+Paste `[filter_plus_sidebar attributes="color,size,fit"]` into a page to show products beside an attribute filter. Shoppers can pick several values per attribute, and see how many products each one has. Options: `attributes`, `swatches` (shown as colors), `buttons` (shown as buttons), `category`, `limit`, `columns`, `accent`, `corners` and `title`. For an exact swatch color, put a hex code such as #2f62c9 in the term's description. Use it once per page.
+
 For a blog post filter, use the **Wp Filter** widget or block instead.
 
 = Manual installation =
@@ -205,6 +209,7 @@ Post in the [WordPress.org support forum](https://wordpress.org/support/plugin/f
 == Changelog ==
 
 = Unreleased =
+* New: `[filter_plus_sidebar]` shortcode: a product grid beside an attribute filter with color swatches, size buttons, checkboxes, live counts and shareable filter links.
 * New: Attribute Filter Template option (Button, Checkbox, Radio, Dropdown) for every Woo template, in the shortcode builder, Gutenberg block, Elementor and Bricks widgets. Checkbox allows several values at once.
 * Fix: A custom Attribute Label was repeated on every attribute section. With several attributes it now shows once, above sections named after each attribute.
 * Fix: The attribute filter was empty in Pro templates 4, 5, 6 and 7.
