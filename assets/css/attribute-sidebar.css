@@ -26,6 +26,7 @@
 .fps .fps-checkbox label::before{content:"";flex:none;width:20px;height:20px;border:1.5px solid currentColor;border-radius:min(var(--fps-radius),5px)}
 .fps .fps-checkbox label:has(:checked)::before{background:var(--fps-accent);border-color:var(--fps-accent)}
 .fps .fps-checkbox label:has(:checked)::after{content:"";position:absolute;left:7px;top:calc(50% - 7px);width:6px;height:11px;border:solid var(--fps-on-accent);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.fps .fps-checkbox label:has([type=radio])::before{border-radius:50%}
 .fps .fps-checkbox small{margin-left:auto;font-size:.875em;opacity:.75}
 
 .fps .fps-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-bottom:16px}

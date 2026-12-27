@@ -89,6 +89,13 @@
 	});
 
 	root.addEventListener('click', (event) => {
+		// Single choice: clicking the current value again clears it. defaultChecked
+		// is what the server rendered, i.e. the filter in effect before this click.
+		if (event.target.matches('input[type=radio][data-attribute]') && event.target.defaultChecked) {
+			event.target.checked = false;
+			load(currentUrl().href, true);
+			return;
+		}
 		if (event.target.closest('.fps-toggle')) {
 			root.classList.toggle('is-open');
 			syncToggle();

@@ -9,9 +9,9 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Attribute sidebar: [filter_plus_sidebar]
  *
- * A product grid with an attribute filter beside it. Shoppers can pick several
- * values per attribute (matches ANY of them); different attributes must all
- * match. The state lives in the URL using WooCommerce's own parameter names
+ * A product grid with an attribute filter beside it. Shoppers pick one value per
+ * attribute, or several with Filter Plus Pro (matches ANY of them); different
+ * attributes must all match. The state lives in the URL using WooCommerce's own parameter names
  * (filter_color=red,blue&query_type_color=or), so results can be shared and
  * bookmarked, and the form still works without JavaScript.
  *
@@ -46,6 +46,15 @@ class AttributeSidebar {
 		if ( is_singular() && $post && has_shortcode( $post->post_content, 'filter_plus_sidebar' ) ) {
 			wp_enqueue_style( 'filter-plus-sidebar' );
 		}
+	}
+
+	/**
+	 * Whether shoppers may pick several values per attribute (Pro).
+	 *
+	 * @return bool
+	 */
+	public static function is_multiple() {
+		return class_exists( 'FilterPlusPro' );
 	}
 
 	/**
@@ -134,6 +143,7 @@ class AttributeSidebar {
 			'paged'      => $paged,
 			'orderby'    => $orderby,
 			'title'      => $atts['title'],
+			'input'      => self::is_multiple() ? 'checkbox' : 'radio',
 			'style'      => $style,
 			'clear_url'  => $this->page_url(),
 			'action_url' => strtok( $this->page_url(), '?' ),
@@ -178,7 +188,11 @@ class AttributeSidebar {
 				continue;
 			}
 			$type   = in_array( $slug, $swatches, true ) ? 'swatch' : ( in_array( $slug, $buttons, true ) ? 'button' : 'checkbox' );
-			$picked = $this->picked( $slug );
+			// Only values that exist, so a stale link never empties the page.
+			$picked = array_values( array_intersect( $this->picked( $slug ), wp_list_pluck( $terms, 'slug' ) ) );
+			if ( ! self::is_multiple() ) {
+				$picked = array_slice( $picked, 0, 1 );
+			}
 			$list   = array();
 			foreach ( $terms as $term ) {
 				$list[] = array(
@@ -194,8 +208,7 @@ class AttributeSidebar {
 				'label'    => wc_attribute_label( $taxonomy ),
 				'type'     => $type,
 				'terms'    => $list,
-				// Only values that exist, so a stale link never empties the page.
-				'picked'   => array_values( array_intersect( $picked, wp_list_pluck( $list, 'slug' ) ) ),
+				'picked'   => $picked,
 			);
 		}
 
@@ -420,7 +433,7 @@ class AttributeSidebar {
 		foreach ( $groups as $name => $group ) {
 			$picked = $group['picked'];
 			if ( $name === $key ) {
-				$picked = in_array( $slug, $picked, true ) ? array_diff( $picked, array( $slug ) ) : array_merge( $picked, array( $slug ) );
+				$picked = in_array( $slug, $picked, true ) ? array_diff( $picked, array( $slug ) ) : array_merge( self::is_multiple() ? $picked : array(), array( $slug ) );
 			}
 			if ( $picked ) {
 				$args[ 'filter_' . $name ]     = implode( ',', $picked );

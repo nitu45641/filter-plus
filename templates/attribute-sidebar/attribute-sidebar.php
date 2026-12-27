@@ -38,7 +38,7 @@ foreach ( $data['groups'] as $group ) {
 						$hint = sprintf( _n( '%1$s, %2$d product', '%1$s, %2$d products', $term['count'], 'filter-plus' ), $term['name'], $term['count'] );
 						?>
 						<label class="<?php echo $term['color'] ? 'has-color' : ''; ?>" title="<?php echo esc_attr( $term['name'] ); ?>">
-							<input type="checkbox" id="<?php echo esc_attr( 'fps-' . $slug . '-' . $term['id'] ); ?>"
+							<input type="<?php echo esc_attr( $data['input'] ); ?>" id="<?php echo esc_attr( 'fps-' . $slug . '-' . $term['id'] ); ?>"
 								name="<?php echo esc_attr( 'fps_' . $slug ); ?>[]" value="<?php echo esc_attr( $term['slug'] ); ?>"
 								data-attribute="<?php echo esc_attr( $slug ); ?>" aria-label="<?php echo esc_attr( $hint ); ?>"
 								<?php checked( $term['checked'] ); ?> <?php disabled( ! $term['count'] && ! $term['checked'] ); ?>>
