@@ -70,6 +70,7 @@ class Actions {
 		$star_ratings  = ! empty( $post_arr['star_ratings'] ) && is_array( $post_arr['star_ratings'] ) ? $post_arr['star_ratings'] : [];
 		$masonry_style  = ! empty( $post_data['masonry_style'] ) ? $post_data['masonry_style'] : 'no';
 		$exclude_cat_id = ! empty( $post_data['exclude_cat_id'] ) ? $post_data['exclude_cat_id'] : '';
+		$include_cat_id = ! empty( $post_data['include_cat_id'] ) ? $post_data['include_cat_id'] : '';
 		$taxonomy	  = $filter_type == 'product' ? 'product_cat' : 'category';
 		$current_cat_id = ! empty( $post_data['current_cat_id'] ) ? absint( $post_data['current_cat_id'] ) : '';
 		$enable_category_layout = ! empty( $post_data['enable_category_layout'] ) && $post_data['enable_category_layout'] === 'yes' ? 'yes' : 'no';
@@ -109,6 +110,7 @@ class Actions {
 			'star_ratings'	=> $star_ratings,
 			'masonry_style' => $masonry_style,
 			'exclude_cat_id'=> $exclude_cat_id,
+			'include_cat_id'=> $include_cat_id,
 			'taxonomy'  	=> $taxonomy,
 			'current_cat_id' => $current_cat_id,
 			'enable_category_layout' => $enable_category_layout,

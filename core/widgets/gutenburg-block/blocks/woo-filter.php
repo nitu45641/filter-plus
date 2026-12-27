@@ -355,6 +355,7 @@ function product_filter_callback( $settings ) {
                 'pagination_style'   => ! empty( $settings['pagination_style'] ) ? sanitize_key( $settings['pagination_style'] ) : 'numbers',
                 'taxonomy'           => 'product_cat',
                 'exclude_cat_id'     => '',
+                'include_cat_id'     => ! empty( $settings['categories'] ) ? $settings['categories'] : '',
                 'add_to_cart_text'   => ! empty( $settings['add_to_cart_text'] ) ? $settings['add_to_cart_text'] : '',
                 'product_image_size' => ! empty( $settings['product_image_size'] ) ? $settings['product_image_size'] : 'woocommerce_thumbnail',
                 'image_width'        => ! empty( $settings['image_width'] )  ? $settings['image_width']  : '',

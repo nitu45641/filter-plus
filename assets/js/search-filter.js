@@ -844,6 +844,8 @@
 				product_tags,
 				show_sale_badge,
 				post_author,
+				exclude_cat_id: $('#shopContainer').data('exclude_categories') || '',
+				include_cat_id: $('#shopContainer').data('categories') || '',
 				current_cat_id,
 				enable_category_layout,
 				params: { default_call: true, count_only: true },
@@ -886,6 +888,7 @@
 			let show_sale_badge = $('#shopContainer').data('show_sale_badge') || 'yes';
 			let post_author 	= $('#shopContainer').data('post_author');
 			let exclude_cat_id  = $('#shopContainer').data('exclude_categories') || '';
+			let include_cat_id  = $('#shopContainer').data('categories') || '';
 			let current_cat_id  = $('#shopContainer').data('current_cat_id') || '';
 			let enable_category_layout = $('#shopContainer').data('enable_category_layout') || 'no';
 			let hide_prod_add_cart = $('#shopContainer').data('hide_prod_add_cart') || 'yes';
@@ -915,6 +918,7 @@
 				show_sale_badge,
 				post_author,
 				exclude_cat_id,
+				include_cat_id,
 				current_cat_id,
 				enable_category_layout,
 				hide_prod_add_cart,

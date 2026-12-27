@@ -822,6 +822,29 @@ class Helper {
 			}
 		}
 
+		// Categories chosen in the filter settings limit the results to those categories
+		// (sub-categories included). Category archive pages are already locked above.
+		$is_category_layout = ! empty( $param['enable_category_layout'] ) && 'yes' === $param['enable_category_layout'] && ! empty( $param['current_cat_id'] );
+		if ( ! empty( $param['include_cat_id'] ) && ! empty( $param['taxonomy'] ) && ! $is_category_layout ) {
+			$include_ids = is_array( $param['include_cat_id'] ) ? $param['include_cat_id'] : explode( ',', $param['include_cat_id'] );
+			$include_ids = array_values( array_filter( array_map( 'absint', $include_ids ) ) );
+			if ( ! empty( $include_ids ) ) {
+				$include_clause = array(
+					'taxonomy' => $param['taxonomy'],
+					'field'    => 'term_id',
+					'terms'    => $include_ids,
+				);
+				if ( empty( $args['tax_query'] ) ) {
+					// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query -- Required for category filtering
+					$args['tax_query'] = array( $include_clause );
+				} elseif ( isset( $args['tax_query']['relation'] ) ) {
+					$args['tax_query'][] = $include_clause;
+				} else {
+					$args['tax_query'] = array( 'relation' => 'AND', $args['tax_query'], $include_clause );
+				}
+			}
+		}
+
 		// filter by brand (multi select: product matches ANY selected brand)
 		$brand_ids      = ! empty( $param['brand_id'] ) ? array_filter( array_map( 'absint', (array) $param['brand_id'] ) ) : array();
 		$brand_taxonomy = self::brand_taxonomy();

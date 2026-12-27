@@ -208,6 +208,7 @@ Post in the [WordPress.org support forum](https://wordpress.org/support/plugin/f
 * New: Attribute Filter Template option for every Woo template: Button (free), Checkbox, Radio and Dropdown (Pro), in the shortcode builder, Gutenberg block, Elementor and Bricks widgets. Checkbox allows several values at once.
 * Fix: A custom Attribute Label was repeated on every attribute section. With several attributes it now shows once, above sections named after each attribute.
 * Fix: The attribute filter was empty in Pro templates 4, 5, 6 and 7.
+* Fix: When categories are selected in the Product Filter settings, the grid now shows only products from those categories and their sub-categories, instead of all products.
 
 = 1.1.51 (December 26, 2026) =
 * Tweak: Admin banner now promotes SocialHub (auto post to social media) instead of the Filter Plus Pro 50% discount.

@@ -92,6 +92,7 @@ class Shortcodes {
 			data-product_categories="<?php echo esc_attr($product_categories)?>"
 			data-product_tags="<?php echo esc_attr($product_tags)?>"
 			data-show_sale_badge="<?php echo esc_attr($show_sale_badge)?>"
+			data-categories="<?php echo esc_attr($categories)?>"
 			data-exclude_categories="<?php echo esc_attr($exclude_categories)?>"
 			data-hide_prod_add_cart="<?php echo esc_attr($hide_prod_add_cart)?>"
 			data-add_to_cart_text="<?php echo esc_attr($add_to_cart_text)?>"
