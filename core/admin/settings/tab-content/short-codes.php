@@ -283,6 +283,7 @@ use \FilterPlus\Utils\Helper as Helper;
 				'id'              => 'attribute_template',
 				'data_label'      => 'attribute_template',
 				'options'         => DataFactory::attribute_template()['template'],
+				'template_disable' => DataFactory::attribute_template()['template_disable'],
 				'type'            => 'named_template',
 				'selected'        => '1',
 				'condition_class' => 'show_attributes d-none',

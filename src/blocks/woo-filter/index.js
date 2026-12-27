@@ -760,7 +760,7 @@ registerBlockType('filter-plus/woo-filter', {
                                 <SelectControl
                                     label={__('Attribute Filter Template', 'filter-plus')}
                                     value={attributes.attribute_template}
-                                    options={window.filterPlus?.attribute_templates || []}
+                                    options={(window.filterPlus?.attribute_templates || []).map((option) => ({ ...option, disabled: isDisabled() && option.value !== '1' }))}
                                     onChange={(value) => setAttributes({ attribute_template: value })}
                                 />
 

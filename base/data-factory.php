@@ -584,30 +584,36 @@ class DataFactory {
     }
 
     /**
-     * Attribute filter template list.
+     * Attribute filter template list. Button is free; the others require Pro.
      *
      * @return array
      */
     public static function attribute_template() {
+        $is_pro = class_exists( 'FilterPlusPro' );
+        $pro    = $is_pro ? '' : ' (' . esc_html__( 'Pro', 'filter-plus' ) . ')';
+
         return array(
             'template' => array(
                 '1' => esc_html__( 'Button', 'filter-plus' ),
-                '2' => esc_html__( 'Checkbox', 'filter-plus' ),
-                '3' => esc_html__( 'Radio', 'filter-plus' ),
-                '4' => esc_html__( 'Dropdown', 'filter-plus' ),
+                '2' => esc_html__( 'Checkbox', 'filter-plus' ) . $pro,
+                '3' => esc_html__( 'Radio', 'filter-plus' ) . $pro,
+                '4' => esc_html__( 'Dropdown', 'filter-plus' ) . $pro,
             ),
-            'template_disable' => '',
+            'template_disable' => $is_pro ? '' : 1,
         );
     }
 
     /**
-     * Normalize an attribute template value; unknown values fall back to Button.
+     * Normalize an attribute template value; unknown values, and Pro layouts without Pro, fall back to Button.
      *
      * @param mixed $layout Raw setting / shortcode value.
      *
      * @return string
      */
     public static function attribute_layout( $layout ) {
+        if ( ! class_exists( 'FilterPlusPro' ) ) {
+            return '1';
+        }
         $layout = is_scalar( $layout ) ? (string) $layout : '1';
 
         return array_key_exists( $layout, self::attribute_template()['template'] ) ? $layout : '1';
