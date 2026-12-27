@@ -503,6 +503,16 @@ class Woo_Filter extends \Bricks\Element {
 			'required' => array( 'show_price_range', '=', true ),
 		);
 
+		$this->controls['price_range_template'] = array(
+			'tab' => 'content',
+			'group' => 'filter_options',
+			'label' => esc_html__( 'Price Range Template', 'filter-plus' ),
+			'type' => 'select',
+			'options' => \FilterPlus\Base\DataFactory::price_range_template()['template'],
+			'default' => '1',
+			'required' => array( 'show_price_range', '=', true ),
+		);
+
 		// review
 
 		$this->controls['show_reviews'] = array(

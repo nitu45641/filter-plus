@@ -167,6 +167,10 @@ registerBlockType('filter-plus/woo-filter', {
             type: 'string',
             default: ''
         },
+        price_range_template: {
+            type: 'string',
+            default: '1'
+        },
         show_reviews: {
             type: 'boolean',
             default: true
@@ -780,12 +784,21 @@ registerBlockType('filter-plus/woo-filter', {
                         />
 
                         {attributes.show_price_range && (
-                            <TextControl
-                                label={__('Price Range Label', 'filter-plus')}
-                                value={attributes.price_range_label}
-                                onChange={(value) => setAttributes({ price_range_label: value })}
-                                placeholder={__('Place Price Range Label Here', 'filter-plus')}
-                            />
+                            <>
+                                <TextControl
+                                    label={__('Price Range Label', 'filter-plus')}
+                                    value={attributes.price_range_label}
+                                    onChange={(value) => setAttributes({ price_range_label: value })}
+                                    placeholder={__('Place Price Range Label Here', 'filter-plus')}
+                                />
+
+                                <SelectControl
+                                    label={__('Price Range Template', 'filter-plus')}
+                                    value={attributes.price_range_template}
+                                    options={(window.filterPlus?.price_range_templates || []).map((option) => ({ ...option, disabled: isDisabled() && option.value !== '1' }))}
+                                    onChange={(value) => setAttributes({ price_range_template: value })}
+                                />
+                            </>
                         )}
 
                         <ToggleControl

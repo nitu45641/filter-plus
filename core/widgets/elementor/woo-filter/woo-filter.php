@@ -509,6 +509,17 @@ class Woo_Filter extends Widget_Base {
 		);
 
 		$this->add_control(
+			'price_range_template',
+			array(
+				'label'     => esc_html__( 'Price Range Template', 'filter-plus' ),
+				'type'      => Controls_Manager::SELECT,
+				'default'   => '1',
+				'options'   => DataFactory::price_range_template()['template'],
+				'condition' => array( 'show_price_range' => 'yes' ),
+			)
+		);
+
+		$this->add_control(
 			'show_reviews',
 			array(
 				'label' => esc_html__( 'Show Reviews', 'filter-plus' ),

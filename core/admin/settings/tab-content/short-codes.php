@@ -309,6 +309,19 @@ use \FilterPlus\Utils\Helper as Helper;
 			'condition_class' => "show_price_range d-none");
 			filterplus_number_input_field($filterplus_args);
 
+			// price range template
+			$filterplus_args = array(
+				'label'            => esc_html__( 'Price Range Template:', 'filter-plus' ),
+				'id'               => 'price_range_template',
+				'data_label'       => 'price_range_template',
+				'options'          => DataFactory::price_range_template()['template'],
+				'template_disable' => DataFactory::price_range_template()['template_disable'],
+				'type'             => 'named_template',
+				'selected'         => '1',
+				'condition_class'  => 'show_price_range d-none',
+			);
+			filterplus_select_field( $filterplus_args );
+
 
 			filterplus_field_group_end();
 

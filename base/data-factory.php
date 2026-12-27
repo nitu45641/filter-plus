@@ -57,6 +57,7 @@ class DataFactory {
             'show_reviews'     	=> '',
             'show_price_range' 	=> '',
             'price_range_label' => esc_html__('Price Range','filter-plus'),
+            'price_range_template' => '1',
             'on_sale' 			=> '',
 			'on_sale_template' => '1',
             'on_sale_label' 	=> esc_html__('Sale','filter-plus'),
@@ -208,6 +209,7 @@ class DataFactory {
 		$default_data['review_label'] = ! empty( $review_label ) ? $review_label : esc_html__( 'Review', 'filter-plus' );
 		$default_data['show_price_range'] = ( isset( $settings['show_price_range'] ) && ( $settings['show_price_range'] === true || $settings['show_price_range'] === 'yes' || $settings['show_price_range'] === '1' || $settings['show_price_range'] == 1 ) ) ? 'yes' : 'no';
 		$default_data['price_range_label'] = ! empty( $price_range_label ) ? $price_range_label : esc_html__( 'Price Range', 'filter-plus' );
+		$default_data['price_range_template'] = self::price_range_layout( $settings['price_range_template'] ?? '1' );
 		$default_data['stock'] = ( isset( $settings['stock'] ) && ( $settings['stock'] === true || $settings['stock'] === 'yes' || $settings['stock'] === '1' || $settings['stock'] == 1 ) ) ? 'yes' : 'no';
 		$default_data['stock_template'] = $this->normalize_filter_layout( $settings['stock_template'] ?? '1' );
 		$default_data['stock_label'] = ! empty( $stock_label ) ? $stock_label : esc_html__( 'Stock', 'filter-plus' );
@@ -335,6 +337,7 @@ class DataFactory {
 			'attribute_template' => $attribute_template,
 			'review_label' => $review_label,
 			'price_range_label' => $price_range_label,
+			'price_range_template' => $price_range_template,
 			'stock_label' => $stock_label,
 			'on_sale_label' => $on_sale_label,
 			'product_count' => $product_count,
@@ -617,6 +620,77 @@ class DataFactory {
         $layout = is_scalar( $layout ) ? (string) $layout : '1';
 
         return array_key_exists( $layout, self::attribute_template()['template'] ) ? $layout : '1';
+    }
+
+    /**
+     * Price range filter template list. The classic slider is free; the others require Pro.
+     *
+     * @return array
+     */
+    public static function price_range_template() {
+        $is_pro = class_exists( 'FilterPlusPro' );
+        $names  = array(
+            '1'  => esc_html__( 'Classic slider', 'filter-plus' ),
+            '2'  => esc_html__( 'Histogram slider', 'filter-plus' ),
+            '3'  => esc_html__( 'Bubble slider', 'filter-plus' ),
+            '4'  => esc_html__( 'Slider with fields', 'filter-plus' ),
+            '5'  => esc_html__( 'Price curve', 'filter-plus' ),
+            '6'  => esc_html__( 'Quick chips', 'filter-plus' ),
+            '7'  => esc_html__( 'List with counts', 'filter-plus' ),
+            '8'  => esc_html__( 'Price tiers', 'filter-plus' ),
+            '9'  => esc_html__( 'Chunky pill', 'filter-plus' ),
+            '10' => esc_html__( 'Budget gauge', 'filter-plus' ),
+            '11' => esc_html__( 'Toolbar dropdown', 'filter-plus' ),
+            '12' => esc_html__( 'Ruler', 'filter-plus' ),
+            '13' => esc_html__( 'Plus and minus', 'filter-plus' ),
+            '14' => esc_html__( 'Dark full panel', 'filter-plus' ),
+        );
+
+        if ( ! $is_pro ) {
+            foreach ( $names as $key => $name ) {
+                if ( 1 !== (int) $key ) {
+                    $names[ $key ] = $name . ' (' . esc_html__( 'Pro', 'filter-plus' ) . ')';
+                }
+            }
+        }
+
+        return array(
+            'template'         => $names,
+            'template_disable' => $is_pro ? '' : 1,
+        );
+    }
+
+    /**
+     * Normalize a price range template value; unknown values, and Pro designs without Pro, fall back to the classic slider.
+     *
+     * @param mixed $layout Raw setting / shortcode value.
+     *
+     * @return string
+     */
+    public static function price_range_layout( $layout ) {
+        if ( ! class_exists( 'FilterPlusPro' ) ) {
+            return '1';
+        }
+        $layout = is_scalar( $layout ) ? (string) $layout : '1';
+
+        return array_key_exists( $layout, self::price_range_template()['template'] ) ? $layout : '1';
+    }
+
+    /**
+     * Print the selected Pro price range design.
+     *
+     * @param array $args Shortcode values (price_range_template, categories, apply_button_mode, ...).
+     *
+     * @return bool False when the classic slider should be printed instead.
+     */
+    public static function price_range_design( $args ) {
+        $layout = self::price_range_layout( $args['price_range_template'] ?? '1' );
+        // An older Pro version has no designs yet: keep the classic slider.
+        if ( '1' === $layout || ! class_exists( '\FilterPlusPro\Utils\PriceRange' ) ) {
+            return false;
+        }
+
+        return \FilterPlusPro\Utils\PriceRange::render( $layout, $args );
     }
 
     /**

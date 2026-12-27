@@ -677,6 +677,28 @@
 			}
 		}
 
+		// Pro price range designs draw their own controls and report the chosen
+		// prices here. The full range means "no price filter".
+		$(document).on('filterplus:price-change', function (e, lo, hi, is_full) {
+			if (!is_full) {
+				price_range_actions(lo + ',' + hi, price_range);
+				return;
+			}
+			price_range.attr('data-action', false).val(lo + ',' + hi);
+			price_range.parents('.sidebar-row').find('.reset').fadeOut();
+			if (!isApplyMode) {
+				get_products();
+			} else {
+				show_selected_data(selected_param({}));
+			}
+		});
+		// Move the classic slider's handles back when the price is reset elsewhere.
+		$(document).on('filterplus:price-reset', function () {
+			if (price_range.customSetValue) {
+				price_range.customSetValue(min + ',' + max);
+			}
+		});
+
 		const min_input = $('.input-min');
 		if (min_input.length > 0) {
 			// Enhanced price input validation and UX
@@ -1015,6 +1037,7 @@
 		 */
 		function showing_nav_num(total, pages, offset, pagination_style) {
 			$('.total').html('').html(total);
+			$(document).trigger('filterplus:results', [total]);
 			let page_markup = $('.pages').html('');
 			if (pagination_style == 'loadmore') {
 				offset = typeof offset !== 'undefined' ? offset : 1;
@@ -1511,6 +1534,7 @@
 				if ($parent.customSetValue) {
 					$parent.customSetValue(min + ',' + max);
 				}
+				$(document).trigger('filterplus:price-reset');
 			} else if ($parent.hasClass('sidebar-input')) {
 				$parent.val('');
 			} else {
@@ -1709,11 +1733,9 @@
 					$('.ratings li').removeClass('rating_disable');
 				}
 				if (price_range.length > 0) {
-					if (price_range.customSetValue) {
-						price_range.customSetValue(
-							price_range.data('min') + ',' + price_range.data('max')
-						);
-					}
+					price_range.attr('data-action', false);
+					price_range.val(price_range.data('min') + ',' + price_range.data('max'));
+					$(document).trigger('filterplus:price-reset');
 				}
 				$('input[type=checkbox]').removeAttr('checked');
 				$('.fp-date-range input').val('');
@@ -1890,9 +1912,7 @@
 				const maxPrice = price_range.data('max');
 				price_range.attr('data-action', false);
 				price_range.val(minPrice + ',' + maxPrice);
-				if (price_range.customSetValue) {
-					price_range.customSetValue(minPrice + ',' + maxPrice);
-				}
+				$(document).trigger('filterplus:price-reset');
 				if ($('.input-min').length > 0) {
 					$('.input-min').val(minPrice);
 					$('.input-max').val(maxPrice);
