@@ -473,6 +473,46 @@
 			filterplus_brand_refresh();
 		});
 
+		// attribute filter (checkbox / radio / dropdown)
+		function filterplus_attr_reset_toggle() {
+			$('.fp-attr-wrap').each(function () {
+				const has_active = $(this).find('.fp-attr-item.active').length > 0;
+				$(this).find('.fp-attr-reset').stop(true, true).toggleClass('d-none', !has_active).toggle(has_active);
+			});
+		}
+		function filterplus_attr_clear($lists) {
+			$lists.find('.fp-attr-item').removeClass('active');
+			$lists.find('.fp-attr-input').prop('checked', false);
+			$lists.find('.fp-attr-select').val('');
+			filterplus_attr_reset_toggle();
+		}
+		function filterplus_attr_refresh() {
+			if (!isApplyMode) {
+				get_products();
+			} else {
+				show_selected_data(selected_param({}));
+			}
+			filterplus_attr_reset_toggle();
+		}
+		$(document).on('change', '.fp-attr-list .fp-attr-input', function () {
+			const $input = $(this);
+			if ($input.attr('type') === 'radio') {
+				$input.closest('.fp-attr-list').find('.fp-attr-item').removeClass('active');
+			}
+			$input.closest('.fp-attr-item').toggleClass('active', $input.is(':checked'));
+			filterplus_attr_refresh();
+		});
+		$(document).on('change', '.fp-attr-list .fp-attr-select', function () {
+			$(this).find('.fp-attr-item').removeClass('active')
+				.filter(':selected').addClass('active');
+			filterplus_attr_refresh();
+		});
+		$(document).on('click', '.fp-attr-wrap .fp-attr-reset', function (e) {
+			e.preventDefault();
+			filterplus_attr_clear($(this).closest('.fp-attr-wrap').find('.fp-attr-list'));
+			filterplus_attr_refresh();
+		});
+
 		// price range
 		const price_range = $('.range-slider');
 		const min = Math.max(1, price_range.data('min') || 1);
@@ -1350,12 +1390,13 @@
 		 * @param     terms
 		 */
 		function disable_items(terms) {
-			$('.param-box div').removeClass('disable');
+			$('.param-box div, .fp-attr-item').removeClass('disable');
 			$.each(terms, function (key, value) {
 				if (value?.length > 0) {
 					for (let index = 0; index < value.length; index++) {
 						$(
-							'.radio-item[data-term_id=' + value[index] + ']'
+							'.radio-item[data-term_id=' + value[index] + '],' +
+							'.fp-attr-item[data-term_id=' + value[index] + ']'
 						).addClass('disable');
 					}
 				}
@@ -1514,12 +1555,14 @@
 						.parents('.sidebar-row')
 						.find('.sidebar-label')
 						.text();
-					const single_attr = $(value).find('div');
+					const single_attr = $(value).find('div, option.fp-attr-item');
 					const active_tag = $(
 						'.active[data-taxonomy="' +
 							single_attr.data('taxonomy') +
 							'"]'
 					);
+					// Checkbox attribute layout: several terms can be active at once.
+					const multi_attr = active_tag.filter('.fp-attr-item');
 					if (!selected) {
 						obj[single_attr.data('taxonomy')] = single_attr
 							.map(function () {
@@ -1532,7 +1575,14 @@
 						}
 						let property_name = selected == 'seo_taxonomy' ? label : active_tag.data('taxonomy');
 
-						if (selected == 'name') {
+						if (multi_attr.length > 0) {
+							obj[property_name] = multi_attr
+								.map(function () {
+									return selected == 'name' ? $.trim($(this).text()) : $(this).data('slug');
+								})
+								.get()
+								.join(', ');
+						} else if (selected == 'name') {
 							if (active_tag.data('taxonomy') == 'pa_color') {
 								obj[property_name] = active_tag.data('name');
 							} else {
@@ -1542,6 +1592,12 @@
 							obj[property_name] = active_tag.data('slug');
 						}
 
+					} else if (multi_attr.length > 1) {
+						obj[single_attr.data('taxonomy')] = multi_attr
+							.map(function () {
+								return $(this).data('term_id');
+							})
+							.get();
 					} else if (active_tag.data('term_id')) {
 						obj[single_attr.data('taxonomy')] =
 							active_tag.data('term_id');
@@ -1583,6 +1639,7 @@
 					let parent = cursor.parents('.sidebar-row');
 					$this.find('.filter-tag').remove();
 					if (node == 'taxonomy') {
+						filterplus_attr_clear($(`.fp-attr-list[data-attribute="${$this.data('term_value')}"]`));
 						parent = $(
 							`div[data-taxonomy="${$this.data('term_value')}"]`
 						).parent('.param-box');
@@ -1636,6 +1693,7 @@
 				category.removeClass('active');
 				$('.fp-brand-list .fp-brand-item').removeClass('active');
 				$('.fp-brand-list .fp-brand-input').prop('checked', false);
+				filterplus_attr_clear($('.fp-attr-list'));
 				search.val('');
 				param_box.find('.radio-item').removeClass('active');
 				param_box.find('.color-item').removeClass('active');
@@ -1836,6 +1894,9 @@
 					$('.input-max').val(maxPrice);
 				}
 			}
+
+			// Reset attribute filter (checkbox / radio / dropdown)
+			filterplus_attr_clear($('.fp-attr-list'));
 
 			// Reset brand filter
 			$('.fp-brand-list .fp-brand-item').removeClass('active');

@@ -277,6 +277,18 @@ use \FilterPlus\Utils\Helper as Helper;
 			'condition_class' => "show_attributes d-none");
 			filterplus_number_input_field($filterplus_args);
 
+			// attribute template
+			$filterplus_args = array(
+				'label'           => esc_html__( 'Attribute Filter Template:', 'filter-plus' ),
+				'id'              => 'attribute_template',
+				'data_label'      => 'attribute_template',
+				'options'         => DataFactory::attribute_template()['template'],
+				'type'            => 'named_template',
+				'selected'        => '1',
+				'condition_class' => 'show_attributes d-none',
+			);
+			filterplus_select_field( $filterplus_args );
+
 			// get attributes list
 			global $product;
 			$filterplus_get_attributes     = class_exists('WooCommerce') ? wc_get_attribute_taxonomies() : array();

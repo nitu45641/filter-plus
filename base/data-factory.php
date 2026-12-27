@@ -50,6 +50,7 @@ class DataFactory {
             'tag_label'        	=> esc_html__('Tags','filter-plus'),
             'attributes'       	=> '',
             'attribute_label'   => '',
+            'attribute_template' => '1',
             'show_tags'        	=> '',
             'show_attributes'  	=> '',
             'review_label'   	=> esc_html__('Review','filter-plus'),
@@ -202,6 +203,7 @@ class DataFactory {
 		$default_data['attributes'] = ! empty( $attributes ) ? implode( ',', $attributes ) : '';
 		$default_data['show_attributes'] = ( isset( $settings['show_attributes'] ) && ( $settings['show_attributes'] === true || $settings['show_attributes'] === 'yes' || $settings['show_attributes'] === '1' || $settings['show_attributes'] == 1 ) ) ? 'yes' : 'no';
 		$default_data['attribute_label'] = ! empty( $attribute_label ) ? $attribute_label : '';
+		$default_data['attribute_template'] = self::attribute_layout( $settings['attribute_template'] ?? '1' );
 		$default_data['show_reviews'] = ( isset( $settings['show_reviews'] ) && ( $settings['show_reviews'] === true || $settings['show_reviews'] === 'yes' || $settings['show_reviews'] === '1' || $settings['show_reviews'] == 1 ) ) ? 'yes' : 'no';
 		$default_data['review_label'] = ! empty( $review_label ) ? $review_label : esc_html__( 'Review', 'filter-plus' );
 		$default_data['show_price_range'] = ( isset( $settings['show_price_range'] ) && ( $settings['show_price_range'] === true || $settings['show_price_range'] === 'yes' || $settings['show_price_range'] === '1' || $settings['show_price_range'] == 1 ) ) ? 'yes' : 'no';
@@ -330,6 +332,7 @@ class DataFactory {
 			'hide_prod_rating' => $hide_prod_rating,
 			'size_label' => $size_label,
 			'attribute_label' => $attribute_label,
+			'attribute_template' => $attribute_template,
 			'review_label' => $review_label,
 			'price_range_label' => $price_range_label,
 			'stock_label' => $stock_label,
@@ -578,6 +581,56 @@ class DataFactory {
             ),
             'template_disable' => '',
         );
+    }
+
+    /**
+     * Attribute filter template list.
+     *
+     * @return array
+     */
+    public static function attribute_template() {
+        return array(
+            'template' => array(
+                '1' => esc_html__( 'Button', 'filter-plus' ),
+                '2' => esc_html__( 'Checkbox', 'filter-plus' ),
+                '3' => esc_html__( 'Radio', 'filter-plus' ),
+                '4' => esc_html__( 'Dropdown', 'filter-plus' ),
+            ),
+            'template_disable' => '',
+        );
+    }
+
+    /**
+     * Normalize an attribute template value; unknown values fall back to Button.
+     *
+     * @param mixed $layout Raw setting / shortcode value.
+     *
+     * @return string
+     */
+    public static function attribute_layout( $layout ) {
+        $layout = is_scalar( $layout ) ? (string) $layout : '1';
+
+        return array_key_exists( $layout, self::attribute_template()['template'] ) ? $layout : '1';
+    }
+
+    /**
+     * Print the custom attribute label once when several attributes share it.
+     *
+     * One attribute: the label replaces the attribute name in the section heading.
+     * Several attributes: the label becomes a group heading and every section keeps its own name.
+     *
+     * @param string $label      Custom attribute label.
+     * @param array  $attributes Attribute ids.
+     *
+     * @return string Label for the section headings; empty means "use the attribute name".
+     */
+    public static function attribute_group_label( $label, $attributes ) {
+        if ( empty( $label ) || ! is_array( $attributes ) || count( $attributes ) < 2 ) {
+            return (string) $label;
+        }
+        echo '<h4 class="sidebar-label fp-attr-group-label">' . esc_html( $label ) . '</h4>';
+
+        return '';
     }
 
     /**

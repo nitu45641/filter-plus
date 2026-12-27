@@ -131,6 +131,10 @@ function product_filter_block() {
                     'type' => 'string',
                     'default' => ''
                 ),
+                'attribute_template' => array(
+                    'type' => 'string',
+                    'default' => '1'
+                ),
                 'attributes' => array(
                     'type' => 'array',
                     'default' => array()

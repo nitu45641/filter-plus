@@ -151,6 +151,10 @@ registerBlockType('filter-plus/woo-filter', {
             type: 'string',
             default: ''
         },
+        attribute_template: {
+            type: 'string',
+            default: '1'
+        },
         attributes: {
             type: 'array',
             default: []
@@ -751,6 +755,13 @@ registerBlockType('filter-plus/woo-filter', {
                                     value={attributes.attribute_label}
                                     onChange={(value) => setAttributes({ attribute_label: value })}
                                     placeholder={__('Place Attribute Label Here', 'filter-plus')}
+                                />
+
+                                <SelectControl
+                                    label={__('Attribute Filter Template', 'filter-plus')}
+                                    value={attributes.attribute_template}
+                                    options={window.filterPlus?.attribute_templates || []}
+                                    onChange={(value) => setAttributes({ attribute_template: value })}
                                 />
 
                                 <Select2Control

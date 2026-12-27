@@ -465,6 +465,17 @@ class Woo_Filter extends Widget_Base {
 		);
 
 		$this->add_control(
+			'attribute_template',
+			array(
+				'label'     => esc_html__( 'Attribute Filter Template', 'filter-plus' ),
+				'type'      => Controls_Manager::SELECT,
+				'default'   => '1',
+				'options'   => DataFactory::attribute_template()['template'],
+				'condition' => array( 'show_attributes' => 'yes' ),
+			)
+		);
+
+		$this->add_control(
 			'attributes',
 			array(
 				'label'     => esc_html__( 'Attributes', 'filter-plus' ),

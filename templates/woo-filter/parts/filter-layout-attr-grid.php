@@ -2,7 +2,19 @@
 
 if ( ! defined( 'ABSPATH' ) ) exit;
 
-foreach ( ( isset( $filterplus_attributes ) && is_array( $filterplus_attributes ) ? $filterplus_attributes : [] ) as $filterplus_key => $filterplus_item ) {
+// Pro templates 4-7 pass the attribute ids as $attributes instead of $filterplus_attributes.
+if ( ! isset( $filterplus_attributes ) || ! is_array( $filterplus_attributes ) ) {
+	$filterplus_attributes = isset( $attributes ) && is_array( $attributes ) ? $attributes : array();
+}
+
+$attribute_label = \FilterPlus\Base\DataFactory::attribute_group_label( $attribute_label ?? '', $filterplus_attributes );
+$filterplus_attr_layout = \FilterPlus\Base\DataFactory::attribute_layout( $attribute_template ?? '1' );
+if ( '1' !== $filterplus_attr_layout ) {
+	include \FilterPlus::locate_template( 'woo-filter/parts/attribute/attribute-options.php' );
+	return;
+}
+
+foreach ( $filterplus_attributes as $filterplus_key => $filterplus_item ) {
 	$filterplus_get_attr = \FilterPlus\Utils\Helper::get_attributes( ! empty( wc_get_attribute( $filterplus_item ) ) ? wc_get_attribute( $filterplus_item )->slug : '' );
 ?>
 <div class="sidebar-row radio-wrap">

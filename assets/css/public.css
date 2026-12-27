@@ -4404,3 +4404,71 @@ ul.fp-brand-list-image .fp-brand-count {
 .fp-star-up { font-size: 13px; color: #5b6168; }
 .fp-star-line .fp-star-icons .is-on svg { color: #b7791f; }
 .fp-star-line .fp-star-icons .is-off svg { color: #d6d3cc; }
+
+/* ==========================================================
+   Attribute filter (checkbox / radio / dropdown) - all Woo templates.
+   Templates style .param-box and inputs differently (some hide native
+   inputs), so the options are pinned to one readable list here.
+   ========================================================== */
+.fp-attr-wrap .panel > .param-box.fp-attr-list {
+	display: flex !important;
+	flex-flow: column nowrap !important;
+	align-items: stretch;
+	gap: 8px !important;
+	margin: 12px 0 0 !important;
+	padding: 0;
+}
+.fp-attr-wrap .fp-attr-item label {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	width: 100%;
+	margin: 0;
+	font-size: 14px;
+	font-weight: 400;
+	line-height: 1.4;
+	cursor: pointer;
+}
+.fp-attr-wrap .fp-attr-item:hover label,
+.fp-attr-wrap .fp-attr-item.active label {
+	color: var(--filter-secondary-color, #2d73e7);
+}
+.fp-attr-wrap .fp-attr-item.active label {
+	font-weight: 600;
+}
+.fp-attr-wrap .fp-attr-item input.fp-attr-input {
+	display: inline-block !important;
+	position: static !important;
+	flex: 0 0 16px;
+	width: 16px !important;
+	height: 16px !important;
+	margin: 0 !important;
+	opacity: 1 !important;
+	accent-color: var(--filter-secondary-color, #2d73e7);
+	cursor: pointer;
+}
+.fp-attr-wrap .fp-attr-item input.fp-attr-input[type="checkbox"] {
+	-webkit-appearance: checkbox !important;
+	appearance: auto !important;
+}
+.fp-attr-wrap .fp-attr-item input.fp-attr-input[type="radio"] {
+	-webkit-appearance: radio !important;
+	appearance: auto !important;
+}
+.fp-attr-wrap .fp-attr-item input.fp-attr-input::before,
+.fp-attr-wrap .fp-attr-item input.fp-attr-input::after {
+	content: none !important;
+}
+.fp-attr-wrap .fp-attr-select {
+	width: 100%;
+	min-height: 40px;
+	padding: 8px 12px;
+	border: 1px solid var(--filter-border-color, #d7d7d7);
+	border-radius: 6px;
+	background-color: #fff;
+	color: inherit;
+	font-size: 14px;
+}
+.shop-sidebar .fp-attr-group-label {
+	margin: 24px 0 0;
+}

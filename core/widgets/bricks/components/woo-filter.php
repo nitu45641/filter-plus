@@ -458,6 +458,16 @@ class Woo_Filter extends \Bricks\Element {
 			'required' => array( 'show_attributes', '=', true ),
 		);
 
+		$this->controls['attribute_template'] = array(
+			'tab' => 'content',
+			'group' => 'filter_options',
+			'label' => esc_html__( 'Attribute Filter Template', 'filter-plus' ),
+			'type' => 'select',
+			'options' => \FilterPlus\Base\DataFactory::attribute_template()['template'],
+			'default' => '1',
+			'required' => array( 'show_attributes', '=', true ),
+		);
+
 		$this->controls['attributes'] = array(
 			'tab' => 'content',
 			'group' => 'filter_options',
