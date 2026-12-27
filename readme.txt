@@ -4,7 +4,7 @@ Donate link: https://wpbens.com/plugins/filter-plus/
 Tags: woocommerce product filter, product filter, ajax product filter, post filter, woocommerce filter
 Requires at least: 5.8
 Tested up to: 7.0
-Stable tag: 1.1.51
+Stable tag: 1.1.52
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -208,11 +208,11 @@ Post in the [WordPress.org support forum](https://wordpress.org/support/plugin/f
 
 == Changelog ==
 
-= Unreleased =
+= 1.1.52 (December 27, 2026) =
 * New: Price Range Template option for every Woo template: Classic slider (free) and 13 Pro designs (Histogram slider, Bubble slider, Slider with fields, Price curve, Quick chips, List with counts, Price tiers, Chunky pill, Budget gauge, Toolbar dropdown, Ruler, Plus and minus, Dark full panel), in the shortcode builder, Gutenberg block, Elementor and Bricks widgets.
+* New: Attribute Filter Template option for every Woo template: Button (free), Checkbox, Radio and Dropdown (Pro), in the shortcode builder, Gutenberg block, Elementor and Bricks widgets. Checkbox allows several values at once.
 * Fix: "Clear All" kept the chosen price range active for the next filter, and the slider handles stayed in place.
 * Fix: In Apply button mode, resetting the price filtered the products before Apply was clicked.
-* New: Attribute Filter Template option for every Woo template: Button (free), Checkbox, Radio and Dropdown (Pro), in the shortcode builder, Gutenberg block, Elementor and Bricks widgets. Checkbox allows several values at once.
 * Fix: A custom Attribute Label was repeated on every attribute section. With several attributes it now shows once, above sections named after each attribute.
 * Fix: The attribute filter was empty in Pro templates 4, 5, 6 and 7.
 * Fix: When categories are selected in the Product Filter settings, the grid now shows only products from those categories and their sub-categories, instead of all products.
