@@ -31,21 +31,18 @@
 				'target' => '_self',
 			),
 			array(
-				'name' => esc_html__('Documentation','filter-plus' ),
-				'url' => 'https://wpbens.com/docs/filter-plus/',
-				'target' => '_blank',
+				'name' => esc_html__( 'Resources', 'filter-plus' ),
+				'children' => array(
+					array(
+						'name' => esc_html__( 'Documentation', 'filter-plus' ),
+						'url' => 'https://wpbens.com/docs/filter-plus/',
+					),
+					array(
+						'name' => esc_html__( 'Support', 'filter-plus' ),
+						'url' => 'https://wpbens.com/support/',
+					),
+				),
 			),
-			array(
-				'name' => esc_html__('Support', 'filter-plus' ),
-				'url' => 'https://wpbens.com/support/',
-				'target' => '_blank',
-			),
-			array(
-				'name' => esc_html__( 'Feature Request', 'filter-plus' ),
-				'url' => 'https://app.loopedin.io/filter-plus#/roadmap',
-				'target' => '_blank',
-			),
-
 		);
 
 		if ( ! class_exists( 'FilterPlusPro' ) ) {
@@ -53,6 +50,7 @@
 				'name' => esc_html__( 'Upgrade to Pro','filter-plus' ),
 				'url' => 'https://wpbens.com/filter-plus/',
 				'target' => '_blank',
+				'class' => 'upgrade_pro',
 			);
 		}
 		?>
@@ -62,8 +60,24 @@
 			// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Menu highlighting doesn't require nonce verification
 			$filterplus_current_page = ! empty( $_GET['page'] ) ? sanitize_text_field( wp_unslash( $_GET['page'] ) ) : '';
 		foreach ( $filterplus_menus as $filterplus_key => $filterplus_value ) {
+			if ( ! empty( $filterplus_value['children'] ) ) {
+				?>
+				<li class="has-submenu">
+					<button type="button" class="submenu-toggle" aria-haspopup="true">
+						<?php echo esc_html( $filterplus_value['name'] ); ?>
+						<span class="submenu-arrow" aria-hidden="true"></span>
+					</button>
+					<ul class="submenu">
+						<?php foreach ( $filterplus_value['children'] as $filterplus_child ) { ?>
+							<li><a href="<?php echo esc_url( $filterplus_child['url'] ); ?>" target="_blank" rel="noopener"><?php echo esc_html( $filterplus_child['name'] ); ?></a></li>
+						<?php } ?>
+					</ul>
+				</li>
+				<?php
+				continue;
+			}
 			$filterplus_active = ( ! empty( $filterplus_value['slug'] ) && $filterplus_value['slug'] == $filterplus_current_page ) ? 'active' : '';
-			$filterplus_class = $filterplus_value === end( $filterplus_menus ) ? 'upgrade_pro' : '';
+			$filterplus_class = ! empty( $filterplus_value['class'] ) ? $filterplus_value['class'] : '';
 			?>
 				<li>
 					<a class="<?php echo esc_attr( $filterplus_class ) . ' ' . esc_attr( $filterplus_active ); ?>" href="<?php echo esc_url( $filterplus_value['url'] ); ?>"

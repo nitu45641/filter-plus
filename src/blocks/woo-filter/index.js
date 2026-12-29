@@ -171,6 +171,14 @@ registerBlockType('filter-plus/woo-filter', {
             type: 'string',
             default: '1'
         },
+        min_price_range: {
+            type: 'string',
+            default: ''
+        },
+        max_price_range: {
+            type: 'string',
+            default: ''
+        },
         show_reviews: {
             type: 'boolean',
             default: true
@@ -797,6 +805,26 @@ registerBlockType('filter-plus/woo-filter', {
                                     value={attributes.price_range_template}
                                     options={(window.filterPlus?.price_range_templates || []).map((option) => ({ ...option, disabled: isDisabled() && option.value !== '1' }))}
                                     onChange={(value) => setAttributes({ price_range_template: value })}
+                                />
+
+                                <TextControl
+                                    label={__('Minimum Price Range', 'filter-plus') + ' ' + isPro()}
+                                    type="number"
+                                    min={1}
+                                    value={attributes.min_price_range}
+                                    onChange={(value) => setAttributes({ min_price_range: value })}
+                                    placeholder={__('Lowest product price', 'filter-plus')}
+                                    disabled={isDisabled()}
+                                />
+
+                                <TextControl
+                                    label={__('Maximum Price Range', 'filter-plus') + ' ' + isPro()}
+                                    type="number"
+                                    min={1}
+                                    value={attributes.max_price_range}
+                                    onChange={(value) => setAttributes({ max_price_range: value })}
+                                    placeholder={__('Highest product price', 'filter-plus')}
+                                    disabled={isDisabled()}
                                 />
                             </>
                         )}

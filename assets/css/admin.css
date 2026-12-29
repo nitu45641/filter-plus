@@ -620,6 +620,73 @@ a.pr-tag{
 	margin-top: 3px;
 	font-size: 12px;
 }
+/* Resources dropdown: opens on hover, click and keyboard focus */
+.navigation .has-submenu{
+	position: relative;
+}
+.navigation .submenu-toggle{
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 4px 14px;
+	border: 0;
+	background: none;
+	color: #000;
+	font-family: inherit;
+	font-size: 14px;
+	font-weight: 500;
+	line-height: inherit;
+	cursor: pointer;
+}
+.navigation .submenu-arrow{
+	width: 5px;
+	height: 5px;
+	margin-top: -3px;
+	border-right: 1.5px solid currentColor;
+	border-bottom: 1.5px solid currentColor;
+	transform: rotate(45deg);
+}
+.navigation .submenu{
+	visibility: hidden;
+	opacity: 0;
+	position: absolute;
+	top: 100%;
+	right: 0;
+	z-index: 100;
+	min-width: 170px;
+	margin: 0;
+	padding: 6px;
+	background: #fff;
+	border: 1px solid #e2e4e9;
+	border-radius: 6px;
+	box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+	text-align: left;
+	transition: opacity 0.15s;
+}
+.navigation .has-submenu:hover .submenu,
+.navigation .has-submenu:focus-within .submenu{
+	visibility: visible;
+	opacity: 1;
+}
+.navigation .submenu li{
+	display: block;
+	margin: 0;
+}
+.navigation .submenu li a{
+	display: block;
+	padding: 8px 10px;
+	border-radius: 4px;
+}
+.navigation .submenu li a:hover,
+.navigation .submenu li a:focus,
+.navigation .has-submenu:hover .submenu-toggle,
+.navigation .has-submenu:focus-within .submenu-toggle{
+	color: #1a7efb;
+}
+.navigation .submenu li a:hover,
+.navigation .submenu li a:focus{
+	background: #e8f2ff;
+}
 /* Header menu end */
 
 /* License start */

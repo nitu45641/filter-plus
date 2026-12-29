@@ -58,6 +58,8 @@ class DataFactory {
             'show_price_range' 	=> '',
             'price_range_label' => esc_html__('Price Range','filter-plus'),
             'price_range_template' => '1',
+            'min_price_range' => '',
+            'max_price_range' => '',
             'on_sale' 			=> '',
 			'on_sale_template' => '1',
             'on_sale_label' 	=> esc_html__('Sale','filter-plus'),
@@ -210,6 +212,8 @@ class DataFactory {
 		$default_data['show_price_range'] = ( isset( $settings['show_price_range'] ) && ( $settings['show_price_range'] === true || $settings['show_price_range'] === 'yes' || $settings['show_price_range'] === '1' || $settings['show_price_range'] == 1 ) ) ? 'yes' : 'no';
 		$default_data['price_range_label'] = ! empty( $price_range_label ) ? $price_range_label : esc_html__( 'Price Range', 'filter-plus' );
 		$default_data['price_range_template'] = self::price_range_layout( $settings['price_range_template'] ?? '1' );
+		$default_data['min_price_range'] = ! empty( $settings['min_price_range'] ) ? absint( $settings['min_price_range'] ) : '';
+		$default_data['max_price_range'] = ! empty( $settings['max_price_range'] ) ? absint( $settings['max_price_range'] ) : '';
 		$default_data['stock'] = ( isset( $settings['stock'] ) && ( $settings['stock'] === true || $settings['stock'] === 'yes' || $settings['stock'] === '1' || $settings['stock'] == 1 ) ) ? 'yes' : 'no';
 		$default_data['stock_template'] = $this->normalize_filter_layout( $settings['stock_template'] ?? '1' );
 		$default_data['stock_label'] = ! empty( $stock_label ) ? $stock_label : esc_html__( 'Stock', 'filter-plus' );
@@ -338,6 +342,8 @@ class DataFactory {
 			'review_label' => $review_label,
 			'price_range_label' => $price_range_label,
 			'price_range_template' => $price_range_template,
+			'min_price_range' => $min_price_range,
+			'max_price_range' => $max_price_range,
 			'stock_label' => $stock_label,
 			'on_sale_label' => $on_sale_label,
 			'product_count' => $product_count,

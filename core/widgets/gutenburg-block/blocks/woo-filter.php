@@ -151,6 +151,14 @@ function product_filter_block() {
                     'type' => 'string',
                     'default' => '1'
                 ),
+                'min_price_range' => array(
+                    'type' => 'string',
+                    'default' => ''
+                ),
+                'max_price_range' => array(
+                    'type' => 'string',
+                    'default' => ''
+                ),
                 'show_reviews' => array(
                     'type' => 'boolean',
                     'default' => true

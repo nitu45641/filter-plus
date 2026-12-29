@@ -56,7 +56,8 @@ class Shortcodes {
 			return ob_get_clean();
 		} 
 
-		
+		\FilterPlus\Utils\Helper::set_price_limits( $min_price_range, $max_price_range );
+
 		$_fp_custom_css = $this->custom_css($template , 'product' , array(
 			'masonry_style'        => $masonry_style,
 			'grid_columns_desktop' => $grid_columns_desktop,
@@ -130,6 +131,8 @@ class Shortcodes {
 			?>
 			</div>
 		<?php
+
+		\FilterPlus\Utils\Helper::set_price_limits();
 
 		$_fp_html = ob_get_clean();
 		// Pro templates 5+ do not all include the shared product-search partial.

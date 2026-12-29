@@ -209,6 +209,7 @@ Post in the [WordPress.org support forum](https://wordpress.org/support/plugin/f
 == Changelog ==
 
 = 1.1.52 (December 27, 2026) =
+* Tweak: Minimum and Maximum Price Range (Pro) moved from the General Settings page to each filter: shortcode builder, Gutenberg block, Elementor and Bricks widgets, shown when Show Price Range is on. Limits saved on the settings page are no longer used; set them again in the filter.
 * New: Price Range Template option for every Woo template: Classic slider (free) and 13 Pro designs (Histogram slider, Bubble slider, Slider with fields, Price curve, Quick chips, List with counts, Price tiers, Chunky pill, Budget gauge, Toolbar dropdown, Ruler, Plus and minus, Dark full panel), in the shortcode builder, Gutenberg block, Elementor and Bricks widgets.
 * New: Attribute Filter Template option for every Woo template: Button (free), Checkbox, Radio and Dropdown (Pro), in the shortcode builder, Gutenberg block, Elementor and Bricks widgets. Checkbox allows several values at once.
 * Fix: "Clear All" kept the chosen price range active for the next filter, and the slider handles stayed in place.

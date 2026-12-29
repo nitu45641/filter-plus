@@ -520,6 +520,30 @@ class Woo_Filter extends Widget_Base {
 		);
 
 		$this->add_control(
+			'min_price_range',
+			array(
+				'label'       => esc_html__( 'Minimum Price Range', 'filter-plus' ) . ( class_exists( 'FilterPlusPro' ) ? '' : ' (Pro)' ),
+				'type'        => Controls_Manager::NUMBER,
+				'min'         => 1,
+				'placeholder' => esc_html__( 'Lowest product price', 'filter-plus' ),
+				'disabled'    => ! class_exists( 'FilterPlusPro' ),
+				'condition'   => array( 'show_price_range' => 'yes' ),
+			)
+		);
+
+		$this->add_control(
+			'max_price_range',
+			array(
+				'label'       => esc_html__( 'Maximum Price Range', 'filter-plus' ) . ( class_exists( 'FilterPlusPro' ) ? '' : ' (Pro)' ),
+				'type'        => Controls_Manager::NUMBER,
+				'min'         => 1,
+				'placeholder' => esc_html__( 'Highest product price', 'filter-plus' ),
+				'disabled'    => ! class_exists( 'FilterPlusPro' ),
+				'condition'   => array( 'show_price_range' => 'yes' ),
+			)
+		);
+
+		$this->add_control(
 			'show_reviews',
 			array(
 				'label' => esc_html__( 'Show Reviews', 'filter-plus' ),

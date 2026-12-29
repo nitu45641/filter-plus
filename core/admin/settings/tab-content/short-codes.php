@@ -322,6 +322,30 @@ use \FilterPlus\Utils\Helper as Helper;
 			);
 			filterplus_select_field( $filterplus_args );
 
+			$filterplus_args = array(
+				'label'           => esc_html__( 'Minimum Price Range:', 'filter-plus' ),
+				'placeholder'     => esc_html__( 'Lowest product price', 'filter-plus' ),
+				'id'              => 'min_price_range',
+				'data_label'      => 'min_price_range',
+				'field_type'      => 'number',
+				'min'             => 1,
+				'condition_class' => 'show_price_range d-none',
+				'disable'         => class_exists( 'FilterPlusPro' ) ? false : true,
+			);
+			filterplus_number_input_field( $filterplus_args );
+
+			$filterplus_args = array(
+				'label'           => esc_html__( 'Maximum Price Range:', 'filter-plus' ),
+				'placeholder'     => esc_html__( 'Highest product price', 'filter-plus' ),
+				'id'              => 'max_price_range',
+				'data_label'      => 'max_price_range',
+				'field_type'      => 'number',
+				'min'             => 1,
+				'condition_class' => 'show_price_range d-none',
+				'disable'         => class_exists( 'FilterPlusPro' ) ? false : true,
+			);
+			filterplus_number_input_field( $filterplus_args );
+
 
 			filterplus_field_group_end();
 

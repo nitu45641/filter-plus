@@ -1014,7 +1014,6 @@ class Helper {
 		$settings_key = array( 'woo_order_filter_product'=> 'no',
 		'woo_order_filter_status'=> 'no','seo_elements'=> array(),
 		'seo_elements_format'=> '' , 'nice_url'=> '', 'seo_slug_url'=> '',
-		'min_price_range'=>'','max_price_range'=>'',
 
 		'refresh_url'=> '', 'primary_color'=> '#ffffff', 'secondary_color'=> '#ffffff',
 		'show_layout_on_product_archive'=> 'no', 'product_archive_layout'=> '1'
@@ -1194,11 +1193,41 @@ class Helper {
 		return true;
 	}
 
+	/** @var array Price limits of the filter being rendered; empty means "use the catalog price". */
+	private static $price_limits = array( 'min' => '', 'max' => '' );
+
+	/**
+	 * Set the price limits of the filter being rendered (Pro).
+	 *
+	 * The price templates, including those of the Pro plugin, read them through get_price_range().
+	 *
+	 * @param mixed $min Minimum Price Range option.
+	 * @param mixed $max Maximum Price Range option.
+	 */
+	public static function set_price_limits( $min = '', $max = '' ) {
+		$is_pro = class_exists( 'FilterPlusPro' );
+
+		self::$price_limits = array(
+			'min' => $is_pro && absint( $min ) > 0 ? absint( $min ) : '',
+			'max' => $is_pro && absint( $max ) > 0 ? absint( $max ) : '',
+		);
+	}
+
+	/**
+	 * Lowest and highest price of the price range filter.
+	 *
+	 * @return array
+	 */
 	public static function get_price_range() {
-		$settings = \FilterPlus\Utils\Helper::instance()->get_settings();;
 		$get_price = \FilterPlus\Utils\Helper::instance()->get_min_max_price();
-		$min = $settings['min_price_range'] == '' ? $get_price['min'] : $settings['min_price_range'];
-		$max = $settings['max_price_range'] == '' ? $get_price['max'] : $settings['max_price_range'];
+		$min = self::$price_limits['min'] === '' ? $get_price['min'] : self::$price_limits['min'];
+		$max = self::$price_limits['max'] === '' ? $get_price['max'] : self::$price_limits['max'];
+
+		// Limits that leave nothing to slide between are ignored.
+		if ( (float) $max <= (float) $min ) {
+			$min = $get_price['min'];
+			$max = $get_price['max'];
+		}
 
 		// Ensure minimum value is at least 1
 		$min = max(1, intval($min));

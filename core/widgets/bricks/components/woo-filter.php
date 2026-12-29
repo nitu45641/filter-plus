@@ -513,6 +513,28 @@ class Woo_Filter extends \Bricks\Element {
 			'required' => array( 'show_price_range', '=', true ),
 		);
 
+		$this->controls['min_price_range'] = array(
+			'tab' => 'content',
+			'group' => 'filter_options',
+			'label' => esc_html__( 'Minimum Price Range', 'filter-plus' ) . ( class_exists( 'FilterPlusPro' ) ? '' : ' (Pro)' ),
+			'type' => 'number',
+			'min' => 1,
+			'placeholder' => esc_html__( 'Lowest product price', 'filter-plus' ),
+			'disabled' => ! class_exists( 'FilterPlusPro' ),
+			'required' => array( 'show_price_range', '=', true ),
+		);
+
+		$this->controls['max_price_range'] = array(
+			'tab' => 'content',
+			'group' => 'filter_options',
+			'label' => esc_html__( 'Maximum Price Range', 'filter-plus' ) . ( class_exists( 'FilterPlusPro' ) ? '' : ' (Pro)' ),
+			'type' => 'number',
+			'min' => 1,
+			'placeholder' => esc_html__( 'Highest product price', 'filter-plus' ),
+			'disabled' => ! class_exists( 'FilterPlusPro' ),
+			'required' => array( 'show_price_range', '=', true ),
+		);
+
 		// review
 
 		$this->controls['show_reviews'] = array(
