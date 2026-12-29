@@ -1015,12 +1015,15 @@ class Helper {
 		'woo_order_filter_status'=> 'no','seo_elements'=> array(),
 		'seo_elements_format'=> '' , 'nice_url'=> '', 'seo_slug_url'=> '',
 
-		'refresh_url'=> '', 'primary_color'=> '#ffffff', 'secondary_color'=> '#ffffff',
+		'refresh_url'=> '', 'primary_color'=> self::DEFAULT_PRIMARY_COLOR, 'secondary_color'=> '#ffffff',
 		'show_layout_on_product_archive'=> 'no', 'product_archive_layout'=> '1'
 		);
 
 		return $settings_key;
 	}
+
+	/** Primary Color setting when not customized: every template keeps its own colors. */
+	const DEFAULT_PRIMARY_COLOR = '#2d73e7';
 
 	/**
 	 * Admin settings
@@ -1031,6 +1034,10 @@ class Helper {
 		$settings_key 				   = self::get_settings_key();
 		foreach ($settings_key as $key => $value) {
 			$settings[$key] = !empty($get_settings[$key]) ? $get_settings[$key] : $value;
+		}
+		// White was the old "not set" value of the primary color.
+		if ( '#ffffff' === $settings['primary_color'] ) {
+			$settings['primary_color'] = self::DEFAULT_PRIMARY_COLOR;
 		}
 		
 		return $settings;

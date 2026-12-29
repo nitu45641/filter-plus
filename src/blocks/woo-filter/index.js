@@ -1,6 +1,6 @@
 import { registerBlockType } from '@wordpress/blocks';
 import { InspectorControls, useBlockProps } from '@wordpress/block-editor';
-import { PanelBody, SelectControl, TextControl, ToggleControl, CheckboxControl } from '@wordpress/components';
+import { PanelBody, SelectControl, TextControl, ToggleControl } from '@wordpress/components';
 import { __ } from '@wordpress/i18n';
 import ServerSideRender from '@wordpress/server-side-render';
 import Select2Control from "../../components/Select2Control";
@@ -465,58 +465,13 @@ registerBlockType('filter-plus/woo-filter', {
                             placeholder={__('Place Category Label Here', 'filter-plus')}
                         />
 
-                        <div style={{ marginBottom: '16px' }}>
-                            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
-                                <label style={{ fontWeight: '500', margin: 0 }}>
-                                    {__('Include Categories', 'filter-plus')}
-                                </label>
-                                {attributes.categories.length > 0 && (
-                                    <button
-                                        type="button"
-                                        className="button button-small"
-                                        onClick={() => setAttributes({ categories: [] })}
-                                        style={{ fontSize: '11px', padding: '2px 8px', height: 'auto' }}
-                                    >
-                                        {__('Clear All', 'filter-plus')}
-                                    </button>
-                                )}
-                            </div>
-                            <div style={{ maxHeight: '200px', overflowY: 'auto', border: '1px solid #ddd', padding: '8px', borderRadius: '4px', backgroundColor: '#fff' }}>
-                                {(window.filterPlus?.woo_categories || []).map((cat) => {
-                                    const catValue = String(cat.value);
-                                    const normalizedCategories = attributes.categories.map(c => String(c));
-                                    const isChecked = normalizedCategories.includes(catValue);
-
-                                    return (
-                                        <CheckboxControl
-                                            key={cat.value}
-                                            label={cat.label}
-                                            checked={isChecked}
-                                            onChange={(checked) => {
-                                                let normalizedCurrent = attributes.categories.map(c => String(c));
-                                                let newCategories;
-
-                                                if (checked) {
-                                                    if (!normalizedCurrent.includes(catValue)) {
-                                                        newCategories = [...normalizedCurrent, catValue];
-                                                    } else {
-                                                        newCategories = normalizedCurrent;
-                                                    }
-                                                } else {
-                                                    newCategories = normalizedCurrent.filter(c => c !== catValue);
-                                                }
-                                                setAttributes({ categories: newCategories });
-                                            }}
-                                        />
-                                    );
-                                })}
-                            </div>
-                            {attributes.categories.length > 0 && (
-                                <div style={{ marginTop: '8px', fontSize: '12px', color: '#666' }}>
-                                    Selected: {attributes.categories.length} categor{attributes.categories.length === 1 ? 'y' : 'ies'}
-                                </div>
-                            )}
-                        </div>
+                        <Select2Control
+                            label={__('Include Categories', 'filter-plus')}
+                            value={attributes.categories}
+                            options={window.filterPlus?.woo_categories || []}
+                            onChange={(value) => setAttributes({ categories: value })}
+                            placeholder={__('Search categories', 'filter-plus')}
+                        />
 
                         <SelectControl
                             label={__('Category Sort By', 'filter-plus') + (isDisabled() ? ' (Pro)' : '')}
@@ -542,53 +497,13 @@ registerBlockType('filter-plus/woo-filter', {
                                 </a>
                             </div>
                         ) : (
-                            <div style={{ marginBottom: '16px' }}>
-                                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
-                                    <label style={{ fontWeight: '500', margin: 0 }}>
-                                        {__('Exclude Categories', 'filter-plus')}
-                                    </label>
-                                    {attributes.exclude_categories.length > 0 && (
-                                        <button
-                                            type="button"
-                                            className="button button-small"
-                                            onClick={() => setAttributes({ exclude_categories: [] })}
-                                            style={{ fontSize: '11px', padding: '2px 8px', height: 'auto' }}
-                                        >
-                                            {__('Clear All', 'filter-plus')}
-                                        </button>
-                                    )}
-                                </div>
-                                <div style={{ maxHeight: '200px', overflowY: 'auto', border: '1px solid #ddd', padding: '8px', borderRadius: '4px', backgroundColor: '#fff' }}>
-                                    {(window.filterPlus?.woo_categories || []).map((cat) => {
-                                        const catValue = String(cat.value);
-                                        const normalizedExclude = attributes.exclude_categories.map(c => String(c));
-                                        const isChecked = normalizedExclude.includes(catValue);
-
-                                        return (
-                                            <CheckboxControl
-                                                key={cat.value}
-                                                label={cat.label}
-                                                checked={isChecked}
-                                                onChange={(checked) => {
-                                                    let normalizedCurrent = attributes.exclude_categories.map(c => String(c));
-                                                    let newExclude;
-                                                    if (checked) {
-                                                        newExclude = normalizedCurrent.includes(catValue) ? normalizedCurrent : [...normalizedCurrent, catValue];
-                                                    } else {
-                                                        newExclude = normalizedCurrent.filter(c => c !== catValue);
-                                                    }
-                                                    setAttributes({ exclude_categories: newExclude });
-                                                }}
-                                            />
-                                        );
-                                    })}
-                                </div>
-                                {attributes.exclude_categories.length > 0 && (
-                                    <div style={{ marginTop: '8px', fontSize: '12px', color: '#666' }}>
-                                        Excluded: {attributes.exclude_categories.length} categor{attributes.exclude_categories.length === 1 ? 'y' : 'ies'}
-                                    </div>
-                                )}
-                            </div>
+                            <Select2Control
+                                label={__('Exclude Categories', 'filter-plus')}
+                                value={attributes.exclude_categories}
+                                options={window.filterPlus?.woo_categories || []}
+                                onChange={(value) => setAttributes({ exclude_categories: value })}
+                                placeholder={__('Search categories', 'filter-plus')}
+                            />
                         )}
 
                         <ToggleControl

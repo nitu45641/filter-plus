@@ -35,10 +35,14 @@
 				'children' => array(
 					array(
 						'name' => esc_html__( 'Documentation', 'filter-plus' ),
+						'desc' => esc_html__( 'Setup guides and how-tos', 'filter-plus' ),
+						'icon' => 'dashicons-book-alt',
 						'url' => 'https://wpbens.com/docs/filter-plus/',
 					),
 					array(
 						'name' => esc_html__( 'Support', 'filter-plus' ),
+						'desc' => esc_html__( 'Get help from our team', 'filter-plus' ),
+						'icon' => 'dashicons-sos',
 						'url' => 'https://wpbens.com/support/',
 					),
 				),
@@ -69,7 +73,15 @@
 					</button>
 					<ul class="submenu">
 						<?php foreach ( $filterplus_value['children'] as $filterplus_child ) { ?>
-							<li><a href="<?php echo esc_url( $filterplus_child['url'] ); ?>" target="_blank" rel="noopener"><?php echo esc_html( $filterplus_child['name'] ); ?></a></li>
+							<li>
+								<a href="<?php echo esc_url( $filterplus_child['url'] ); ?>" target="_blank" rel="noopener">
+									<span class="submenu-icon dashicons <?php echo esc_attr( $filterplus_child['icon'] ); ?>" aria-hidden="true"></span>
+									<span class="submenu-text">
+										<span class="submenu-title"><?php echo esc_html( $filterplus_child['name'] ); ?></span>
+										<span class="submenu-desc"><?php echo esc_html( $filterplus_child['desc'] ); ?></span>
+									</span>
+								</a>
+							</li>
 						<?php } ?>
 					</ul>
 				</li>

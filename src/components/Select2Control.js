@@ -1,5 +1,29 @@
 import { FormTokenField, BaseControl } from '@wordpress/components';
 
+const decodeEntities = ( text ) => {
+    const el = document.createElement( 'textarea' );
+    el.innerHTML = text;
+    return el.value;
+};
+
+/**
+ * Options with unique labels. FormTokenField only knows labels, so options that
+ * share one (e.g. "Shirts" under both Men and Women) get their id appended.
+ *
+ * @param {Array} options [{ value, label }].
+ */
+const uniqueOptions = ( options ) => {
+    const list = ( Array.isArray( options ) ? options : [] ).map( ( opt ) => ( {
+        value: String( opt.value ),
+        label: decodeEntities( String( opt.label ) ).trim(),
+    } ) );
+    const count = {};
+    list.forEach( ( { label } ) => {
+        count[ label ] = ( count[ label ] || 0 ) + 1;
+    } );
+    return list.map( ( opt ) => ( count[ opt.label ] > 1 ? { ...opt, label: `${ opt.label } (#${ opt.value })` } : opt ) );
+};
+
 /**
  * Select2-style multi select for the block sidebar.
  *
@@ -15,7 +39,7 @@ import { FormTokenField, BaseControl } from '@wordpress/components';
  * @param {boolean}  [props.disabled]
  */
 export default function Select2Control( { label, help, value, options, onChange, disabled, placeholder } ) {
-    const list = Array.isArray( options ) ? options : [];
+    const list = uniqueOptions( options );
     const selected = Array.isArray( value ) ? value.map( String ) : [];
 
     const labelFor = ( val ) => {
@@ -24,7 +48,11 @@ export default function Select2Control( { label, help, value, options, onChange,
     };
     const valueFor = ( text ) => {
         const found = list.find( ( opt ) => String( opt.label ) === String( text ) );
-        return found ? String( found.value ) : null;
+        if ( found ) {
+            return found.value;
+        }
+        // A saved value that is no longer an option (e.g. a category that is empty now) stays selected.
+        return selected.includes( String( text ) ) ? String( text ) : null;
     };
 
     const tokens = selected.map( labelFor );

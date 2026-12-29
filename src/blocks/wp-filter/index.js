@@ -288,24 +288,13 @@ registerBlockType('filter-plus/wp-filter', {
                                     placeholder={__('Place Category Label', 'filter-plus')}
                                 />
 
-                                <div style={{ marginBottom: '12px' }}>
-                                    <label style={{ display: 'block', marginBottom: '8px', fontWeight: '500' }}>
-                                        {__('Category List', 'filter-plus')}
-                                    </label>
-                                    {(window.filterPlus?.wp_cats || []).map((option) => (
-                                        <CheckboxControl
-                                            key={option.value}
-                                            label={option.label}
-                                            checked={attributes.categories.includes(option.value)}
-                                            onChange={(checked) => {
-                                                const newCategories = checked
-                                                    ? [...attributes.categories, option.value]
-                                                    : attributes.categories.filter(v => v !== option.value);
-                                                setAttributes({ categories: newCategories });
-                                            }}
-                                        />
-                                    ))}
-                                </div>
+                                <Select2Control
+                                    label={__('Category List', 'filter-plus')}
+                                    value={attributes.categories}
+                                    options={window.filterPlus?.wp_cats || []}
+                                    onChange={(value) => setAttributes({ categories: value })}
+                                    placeholder={__('Search categories', 'filter-plus')}
+                                />
 
                                 <ToggleControl
                                     label={__('Display Sub Categories', 'filter-plus')}

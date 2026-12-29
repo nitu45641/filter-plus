@@ -337,11 +337,11 @@ class Shortcodes {
 
 		$settings = \FilterPlus\Utils\Helper::instance()->get_settings();
 		
-        if ( ($settings['secondary_color'] !== '#ffffff') || ($settings['primary_color'] !== '#ffffff')  ) {
+		$has_primary = $settings['primary_color'] !== \FilterPlus\Utils\Helper::DEFAULT_PRIMARY_COLOR;
+        if ( ($settings['secondary_color'] !== '#ffffff') || $has_primary ) {
 			$secondary_color = $settings['secondary_color'];
-			$primary_color   = $settings['primary_color'];
-			if ( $settings['primary_color'] !== '#ffffff' ) {
-				$rating_color = $settings['primary_color'];
+			if ( $has_primary ) {
+				$primary_color = $rating_color = $settings['primary_color'];
 			}
 		}
 
