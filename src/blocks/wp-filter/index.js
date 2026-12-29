@@ -1,6 +1,6 @@
 import { registerBlockType } from '@wordpress/blocks';
 import { InspectorControls, useBlockProps } from '@wordpress/block-editor';
-import { PanelBody, SelectControl, TextControl, ToggleControl, CheckboxControl } from '@wordpress/components';
+import { PanelBody, SelectControl, TextControl, ToggleControl } from '@wordpress/components';
 import { __ } from '@wordpress/i18n';
 import ServerSideRender from '@wordpress/server-side-render';
 import Select2Control from "../../components/Select2Control";
@@ -326,24 +326,13 @@ registerBlockType('filter-plus/wp-filter', {
                                     onChange={(value) => setAttributes({ tag_label: value })}
                                 />
 
-                                <div style={{ marginBottom: '12px' }}>
-                                    <label style={{ display: 'block', marginBottom: '8px', fontWeight: '500' }}>
-                                        {__('Tags', 'filter-plus')}
-                                    </label>
-                                    {(window.filterPlus?.post_tag || []).map((option) => (
-                                        <CheckboxControl
-                                            key={option.value}
-                                            label={option.label}
-                                            checked={attributes.tags.includes(option.value)}
-                                            onChange={(checked) => {
-                                                const newTags = checked
-                                                    ? [...attributes.tags, option.value]
-                                                    : attributes.tags.filter(v => v !== option.value);
-                                                setAttributes({ tags: newTags });
-                                            }}
-                                        />
-                                    ))}
-                                </div>
+                                <Select2Control
+                                    label={__('Tags', 'filter-plus')}
+                                    value={attributes.tags}
+                                    options={window.filterPlus?.post_tag || []}
+                                    onChange={(value) => setAttributes({ tags: value })}
+                                    placeholder={__('Search tags', 'filter-plus')}
+                                />
                             </>
                         )}
 
@@ -362,24 +351,13 @@ registerBlockType('filter-plus/wp-filter', {
                                     placeholder={__('Place Author Label', 'filter-plus')}
                                 />
 
-                                <div style={{ marginBottom: '12px' }}>
-                                    <label style={{ display: 'block', marginBottom: '8px', fontWeight: '500' }}>
-                                        {__('Author List', 'filter-plus')}
-                                    </label>
-                                    {(window.filterPlus?.author_list || []).map((option) => (
-                                        <CheckboxControl
-                                            key={option.value}
-                                            label={option.label}
-                                            checked={attributes.author_list.includes(option.value)}
-                                            onChange={(checked) => {
-                                                const newAuthors = checked
-                                                    ? [...attributes.author_list, option.value]
-                                                    : attributes.author_list.filter(v => v !== option.value);
-                                                setAttributes({ author_list: newAuthors });
-                                            }}
-                                        />
-                                    ))}
-                                </div>
+                                <Select2Control
+                                    label={__('Author List', 'filter-plus')}
+                                    value={attributes.author_list}
+                                    options={window.filterPlus?.author_list || []}
+                                    onChange={(value) => setAttributes({ author_list: value })}
+                                    placeholder={__('Search authors', 'filter-plus')}
+                                />
                             </>
                         )}
 
