@@ -4,7 +4,7 @@ Donate link: https://wpbens.com/plugins/filter-plus/
 Tags: woocommerce product filter, product filter, ajax product filter, post filter, woocommerce filter
 Requires at least: 5.8
 Tested up to: 7.0
-Stable tag: 1.1.52
+Stable tag: 1.1.53
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -208,8 +208,15 @@ Post in the [WordPress.org support forum](https://wordpress.org/support/plugin/f
 
 == Changelog ==
 
-= 1.1.52 (December 27, 2026) =
+= 1.1.53 (December 29, 2026) =
 * Tweak: Minimum and Maximum Price Range (Pro) moved from the General Settings page to each filter: shortcode builder, Gutenberg block, Elementor and Bricks widgets, shown when Show Price Range is on. Limits saved on the settings page are no longer used; set them again in the filter.
+* Tweak: Category, tag and author lists in the Gutenberg blocks are now searchable select fields instead of long checkbox lists.
+* Tweak: Primary Color in the settings now shows the default blue instead of white. Templates keep their own colors until you choose another color.
+* Tweak: Documentation and Support links in the admin header are now grouped in a Resources menu, and the Feature Request link was removed.
+* Fix: Changing only the Secondary Color turned the primary color white.
+* Fix: In the Gutenberg block select fields, options with the same name could not be told apart, and names with "&" were not displayed correctly.
+
+= 1.1.52 (December 27, 2026) =
 * New: Price Range Template option for every Woo template: Classic slider (free) and 13 Pro designs (Histogram slider, Bubble slider, Slider with fields, Price curve, Quick chips, List with counts, Price tiers, Chunky pill, Budget gauge, Toolbar dropdown, Ruler, Plus and minus, Dark full panel), in the shortcode builder, Gutenberg block, Elementor and Bricks widgets.
 * New: Attribute Filter Template option for every Woo template: Button (free), Checkbox, Radio and Dropdown (Pro), in the shortcode builder, Gutenberg block, Elementor and Bricks widgets. Checkbox allows several values at once.
 * Fix: "Clear All" kept the chosen price range active for the next filter, and the slider handles stayed in place.
