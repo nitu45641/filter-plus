@@ -268,9 +268,9 @@ class Woo_Filter extends \Bricks\Element {
 		$this->controls['color_template'] = array(
 			'tab' => 'content',
 			'group' => 'filter_options',
-			'label' => esc_html__( 'Select Color Filter Template', 'filter-plus' ),
+			'label' => esc_html__( 'Color Filter Template', 'filter-plus' ),
 			'type' => 'select',
-			'options' => DataFactory::color_template('elementor')['template'],
+			'options' => DataFactory::color_template()['template'],
 			'inline' => true,
 			'placeholder' => esc_html__( 'Select Template', 'filter-plus' ),
 			'single' => true,

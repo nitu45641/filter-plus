@@ -216,8 +216,8 @@ use \FilterPlus\Utils\Helper as Helper;
 
 			// color template
 			$filterplus_args 		= array(
-			'label'=>esc_html__("Select Color Filter Template:","filter-plus"),'id' => 'color_template',
-			'data_label' => 'color_template','options'=> DataFactory::color_template()['template'],'type'=>'template',
+			'label'=>esc_html__("Color Filter Template:","filter-plus"),'id' => 'color_template',
+			'data_label' => 'color_template','options'=> DataFactory::color_template()['template'],'type'=>'named_template','selected'=>'1',
 			'condition_class' => "show_colors d-none", 'template_disable' => DataFactory::color_template()['template_disable']
 			);
 			filterplus_select_field($filterplus_args);

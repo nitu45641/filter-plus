@@ -545,13 +545,9 @@ registerBlockType('filter-plus/woo-filter', {
                         {attributes.colors && (
                             <>
                                 <SelectControl
-                                    label={__('Select Color Filter Template', 'filter-plus')}
+                                    label={__('Color Filter Template', 'filter-plus')}
                                     value={attributes.color_template}
-                                    options={[
-                                        { value: '1', label: __('Template 1', 'filter-plus') },
-                                        { value: '2', label: __('Template 2', 'filter-plus') },
-                                        { value: '3', label: __('Template 3', 'filter-plus') }
-                                    ]}
+                                    options={(window.filterPlus?.color_templates || []).map((option) => ({ ...option, disabled: isDisabled() && option.value !== '1' }))}
                                     onChange={(value) => setAttributes({ color_template: value })}
                                 />
 

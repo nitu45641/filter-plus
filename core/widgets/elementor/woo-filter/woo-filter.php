@@ -275,10 +275,10 @@ class Woo_Filter extends Widget_Base {
 		$this->add_control(
 			'color_template',
 			array(
-				'label' => esc_html__( 'Select Color Filter Template', 'filter-plus' ),
+				'label' => esc_html__( 'Color Filter Template', 'filter-plus' ),
 				'type' => Controls_Manager::SELECT,
 				'default' => '1',
-				'options' => DataFactory::color_template('elementor')['template'],
+				'options' => DataFactory::color_template()['template'],
 				'condition' => array( 'colors' => 'yes' )
 			)
 		);

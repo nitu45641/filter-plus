@@ -877,25 +877,22 @@ class DataFactory {
     }
 
     /**
-     * Color template data
-     * 
+     * Color filter template list. Swatches is free; the others require Pro.
+     *
      * @return array
      */
+    public static function color_template() {
+        $is_pro = class_exists( 'FilterPlusPro' );
+        $pro    = $is_pro ? '' : ' (' . esc_html__( 'Pro', 'filter-plus' ) . ')';
 
-    public static function color_template( $type = 'shortcode' ) {
-        $args = array(
-            "template" => array(1,2,3),
+        return array(
+            'template' => array(
+                '1' => esc_html__( 'Swatches', 'filter-plus' ),
+                '2' => esc_html__( 'Cards with count', 'filter-plus' ) . $pro,
+                '3' => esc_html__( 'Checkbox list', 'filter-plus' ) . $pro,
+            ),
+            'template_disable' => $is_pro ? '' : 1,
         );
-
-        $args = self::tempalte_arr( $args , $type , 3 );
-
-        if ( ! class_exists( 'FilterPlusPro' ) ) {
-            $args['template_disable'] = 1;
-        }else{
-            $args['template_disable'] = '';
-        }
-
-        return $args;
     }
 
     /**
