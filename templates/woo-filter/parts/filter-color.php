@@ -55,7 +55,10 @@ if ( 'yes' == $colors ) {
 						?>
 						<?php if ( $filterplus_color_ui ) { ?>
 							<div class="color-option">
-							<div class="checkbox-item color-item <?php echo esc_attr( $filterplus_tooltip . $filterplus_light ); ?>" title="<?php echo esc_attr( $filterplus_value->name ); ?>"
+							<div class="checkbox-item color-item <?php echo esc_attr( $filterplus_tooltip . $filterplus_light ); ?>"
+								<?php if ( '1' != $color_template ) { ?>
+								title="<?php echo esc_attr( $filterplus_value->name ); ?>"
+								<?php } ?>
 								<?php if ( '3' != $color_template ) { ?>
 								role="button" tabindex="0" aria-label="<?php echo esc_attr( $filterplus_value->name ); ?>"
 								<?php } ?>
