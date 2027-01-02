@@ -237,6 +237,19 @@ use \FilterPlus\Utils\Helper as Helper;
 			$filterplus_args = array('label'=>esc_html__("Show Size:","filter-plus"),'id' => 'show_size','data_label' => 'size');
 		 	filterplus_checkbox_field($filterplus_args);
 
+			// size template
+			$filterplus_args = array(
+				'label'           => esc_html__( 'Size Filter Template:', 'filter-plus' ),
+				'id'              => 'size_template',
+				'data_label'      => 'size_template',
+				'options'         => DataFactory::size_template()['template'],
+				'template_disable' => DataFactory::size_template()['template_disable'],
+				'type'            => 'named_template',
+				'selected'        => '1',
+				'condition_class' => 'show_size d-none',
+			);
+			filterplus_select_field( $filterplus_args );
+
 			$filterplus_args        = array('label'=>esc_html__("Size Label:","filter-plus"),
 			'id' => 'size_label',
 			'condition_class' => "show_size d-none",

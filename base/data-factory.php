@@ -46,6 +46,7 @@ class DataFactory {
             'color_label'       => esc_html__('Colors','filter-plus'),
             'size'             	=> 'yes',
             'size_label'        => esc_html__('Size','filter-plus'),
+            'size_template'     => '1',
             'tags'             	=> '',
             'tag_label'        	=> esc_html__('Tags','filter-plus'),
             'attributes'       	=> '',
@@ -202,6 +203,7 @@ class DataFactory {
 		$default_data['colors'] = ( isset( $settings['colors'] ) && ( $settings['colors'] === true || $settings['colors'] === 'yes' || $settings['colors'] === '1' || $settings['colors'] == 1 ) ) ? 'yes' : 'no';
 		$default_data['size'] = ( isset( $settings['size'] ) && ( $settings['size'] === true || $settings['size'] === 'yes' || $settings['size'] === '1' || $settings['size'] == 1 ) ) ? 'yes' : 'no';
 		$default_data['size_label'] = ! empty( $size_label ) ? $size_label : esc_html__( 'Size', 'filter-plus' );
+		$default_data['size_template'] = self::size_layout( $settings['size_template'] ?? '1' );
 		$default_data['product_categories'] = ( isset( $settings['product_categories'] ) && ( $settings['product_categories'] === true || $settings['product_categories'] === 'yes' || $settings['product_categories'] === '1' || $settings['product_categories'] == 1 ) ) ? 'yes' : 'no';
 		$default_data['attributes'] = ! empty( $attributes ) ? implode( ',', $attributes ) : '';
 		$default_data['show_attributes'] = ( isset( $settings['show_attributes'] ) && ( $settings['show_attributes'] === true || $settings['show_attributes'] === 'yes' || $settings['show_attributes'] === '1' || $settings['show_attributes'] == 1 ) ) ? 'yes' : 'no';
@@ -337,6 +339,7 @@ class DataFactory {
 			'product_attributes' => $product_attributes,
 			'hide_prod_rating' => $hide_prod_rating,
 			'size_label' => $size_label,
+			'size_template' => $size_template,
 			'attribute_label' => $attribute_label,
 			'attribute_template' => $attribute_template,
 			'review_label' => $review_label,
@@ -626,6 +629,69 @@ class DataFactory {
         $layout = is_scalar( $layout ) ? (string) $layout : '1';
 
         return array_key_exists( $layout, self::attribute_template()['template'] ) ? $layout : '1';
+    }
+
+    /**
+     * Size filter template list. Button is free; the others require Pro.
+     *
+     * @return array
+     */
+    public static function size_template() {
+        $is_pro = class_exists( 'FilterPlusPro' );
+        $pro    = $is_pro ? '' : ' (' . esc_html__( 'Pro', 'filter-plus' ) . ')';
+
+        return array(
+            'template' => array(
+                '1' => esc_html__( 'Button', 'filter-plus' ),
+                '2' => esc_html__( 'Size box', 'filter-plus' ) . $pro,
+                '3' => esc_html__( 'Cards with count', 'filter-plus' ) . $pro,
+                '4' => esc_html__( 'List', 'filter-plus' ) . $pro,
+            ),
+            'template_disable' => $is_pro ? '' : 1,
+        );
+    }
+
+    /**
+     * Normalize a size template value; unknown values, and Pro layouts without Pro, fall back to Button.
+     *
+     * @param mixed $layout Raw setting / shortcode value.
+     *
+     * @return string
+     */
+    public static function size_layout( $layout ) {
+        if ( ! class_exists( 'FilterPlusPro' ) ) {
+            return '1';
+        }
+        $layout = is_scalar( $layout ) ? (string) $layout : '1';
+
+        return array_key_exists( $layout, self::size_template()['template'] ) ? $layout : '1';
+    }
+
+    /**
+     * Short code for common size names (Small = S); other names are returned as they are.
+     *
+     * @param string $name Size term name.
+     *
+     * @return string
+     */
+    public static function size_short_name( $name ) {
+        $codes = apply_filters(
+            'filterplus_size_short_names',
+            array(
+                'extra small' => 'XS',
+                'x-small'     => 'XS',
+                'small'       => 'S',
+                'medium'      => 'M',
+                'large'       => 'L',
+                'x-large'     => 'XL',
+                'extra large' => 'XL',
+                'xx-large'    => 'XXL',
+                'xxx-large'   => '3XL',
+            )
+        );
+        $key = strtolower( trim( $name ) );
+
+        return isset( $codes[ $key ] ) ? $codes[ $key ] : $name;
     }
 
     /**

@@ -304,6 +304,16 @@ class Woo_Filter extends Widget_Base {
 			)
 		);
 		$this->add_control(
+			'size_template',
+			array(
+				'label'     => esc_html__( 'Size Filter Template', 'filter-plus' ),
+				'type'      => Controls_Manager::SELECT,
+				'default'   => '1',
+				'options'   => DataFactory::size_template()['template'],
+				'condition' => array( 'size' => 'yes' ),
+			)
+		);
+		$this->add_control(
 			'size_label',
 			array(
 				'label'     => esc_html__( 'Size Label', 'filter-plus' ),

@@ -4,7 +4,7 @@ Donate link: https://wpbens.com/plugins/filter-plus/
 Tags: woocommerce product filter, product filter, ajax product filter, post filter, woocommerce filter
 Requires at least: 5.8
 Tested up to: 7.0
-Stable tag: 1.1.53
+Stable tag: 1.1.54
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -207,6 +207,13 @@ Post in the [WordPress.org support forum](https://wordpress.org/support/plugin/f
 5. Elementor widget settings for layout, filters and styling.
 
 == Changelog ==
+
+= 1.1.54 (January 2, 2027) =
+* New: Size Filter Template option: Button (free), Size box, Cards with count and List (Pro), in the shortcode builder, Gutenberg block, Elementor and Bricks widgets.
+* Tweak: New Color filter design. Template 1 shows swatches with color names and a clear selected state, Template 2 shows cards with the name and product count, and Template 3 shows a color dot next to each name.
+* Tweak: Common color names such as Brown, Gold and Navy now use natural shades. Developers can change them with the filterplus_color_swatches filter.
+* Tweak: Color swatches and sizes can be used with the keyboard.
+* Fix: Clicking a color did not filter the products.
 
 = 1.1.53 (December 29, 2026) =
 * Tweak: Minimum and Maximum Price Range (Pro) moved from the General Settings page to each filter: shortcode builder, Gutenberg block, Elementor and Bricks widgets, shown when Show Price Range is on. Limits saved on the settings page are no longer used; set them again in the filter.

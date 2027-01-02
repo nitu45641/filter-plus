@@ -300,6 +300,16 @@ class Woo_Filter extends \Bricks\Element {
 			'default' => true,
 		);
 
+		$this->controls['size_template'] = array(
+			'tab' => 'content',
+			'group' => 'filter_options',
+			'label' => esc_html__( 'Size Filter Template', 'filter-plus' ),
+			'type' => 'select',
+			'options' => DataFactory::size_template()['template'],
+			'default' => '1',
+			'required' => array( 'size', '=', true ),
+		);
+
 		$this->controls['size_label'] = array(
 			'tab' => 'content',
 			'group' => 'filter_options',

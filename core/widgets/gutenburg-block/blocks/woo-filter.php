@@ -79,6 +79,10 @@ function product_filter_block() {
                     'type' => 'boolean',
                     'default' => true
                 ),
+                'size_template' => array(
+                    'type' => 'string',
+                    'default' => '1'
+                ),
                 'size_label' => array(
                     'type' => 'string',
                     'default' => ''

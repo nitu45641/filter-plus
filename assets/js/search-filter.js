@@ -379,9 +379,11 @@
 		if (sidebar_row.length > 0) {
 			$.each(sidebar_row, function (index, value) {
 				const param_box = $(this).find('.param-box');
-				param_box.on('click', '.radio-item,.color-item', function () {
+				param_box.on('click', '.radio-item,.color-item,.size-item', function () {
 					const _this = $(this);
-					param_box.find('.radio-item,.color-item').removeClass('active');
+					param_box.find('.radio-item,.color-item,.size-item').removeClass('active');
+					// One color at a time: untick the previous one in the checkbox template.
+					param_box.find('.color-item input').not(_this.find('input')).prop('checked', false);
 					_this.addClass('active');
 					// Only auto-filter if apply button mode is disabled
 					if (!isApplyMode) {
@@ -392,6 +394,13 @@
 					}
 					// reset block
 					reset_block(_this, _this.parents('.sidebar-row'));
+				});
+				// Keyboard support for color swatches and sizes
+				param_box.on('keydown', '.color-item[role="button"],.size-item', function (e) {
+					if (e.key === 'Enter' || e.key === ' ') {
+						e.preventDefault();
+						$(this).trigger('click');
+					}
 				});
 				param_box.on('change', '.color-item input,.checkbox-item input,select[name="custom-field"]', function () {
 					const _this = $(this);
@@ -1423,6 +1432,7 @@
 					for (let index = 0; index < value.length; index++) {
 						$(
 							'.radio-item[data-term_id=' + value[index] + '],' +
+							'.size-item[data-term_id=' + value[index] + '],' +
 							'.fp-attr-item[data-term_id=' + value[index] + ']'
 						).addClass('disable');
 					}
@@ -1586,7 +1596,8 @@
 						.parents('.sidebar-row')
 						.find('.sidebar-label')
 						.text();
-					const single_attr = $(value).find('div, option.fp-attr-item');
+					// Only elements that carry a term: wrappers have no taxonomy data.
+					const single_attr = $(value).find('div[data-taxonomy], option.fp-attr-item');
 					const active_tag = $(
 						'.active[data-taxonomy="' +
 							single_attr.data('taxonomy') +
@@ -1614,7 +1625,7 @@
 								.get()
 								.join(', ');
 						} else if (selected == 'name') {
-							if (active_tag.data('taxonomy') == 'pa_color') {
+							if (active_tag.data('taxonomy') == 'pa_color' || active_tag.hasClass('size-item')) {
 								obj[property_name] = active_tag.data('name');
 							} else {
 								obj[property_name] = active_tag.text();
@@ -1726,7 +1737,7 @@
 				$('.fp-brand-list .fp-brand-input').prop('checked', false);
 				filterplus_attr_clear($('.fp-attr-list'));
 				search.val('');
-				param_box.find('.radio-item').removeClass('active');
+				param_box.find('.radio-item,.size-item').removeClass('active');
 				param_box.find('.color-item').removeClass('active');
 
 				if (ratings.length > 0) {
@@ -1897,7 +1908,7 @@
 			clear_custom_ranges();
 
 			// Reset attribute/tag selections
-			param_box.find('.radio-item').removeClass('active');
+			param_box.find('.radio-item,.size-item').removeClass('active');
 			param_box.find('.color-item').removeClass('active');
 			param_box.find('input[type="checkbox"]').prop('checked', false);
 

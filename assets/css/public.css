@@ -4472,3 +4472,385 @@ ul.fp-brand-list-image .fp-brand-count {
 .shop-sidebar .fp-attr-group-label {
 	margin: 24px 0 0;
 }
+
+/* ---------------------------------------------------------------
+   Color filter: swatches (1), cards with count (2), checkbox list (3)
+   --------------------------------------------------------------- */
+.param-box.color-meta.color-ui {
+	--fp-color-accent: var(--filter-primary-color, #1164cb);
+}
+.color-ui .color-dot {
+	position: relative;
+	display: block;
+	flex: 0 0 auto;
+	border-radius: 50%;
+	box-shadow: inset 0 0 0 1px rgba(15, 23, 42, .12);
+	transition: box-shadow .18s ease, transform .18s ease;
+}
+.color-ui .color-dot::after {
+	content: "";
+	position: absolute;
+	left: 50%;
+	top: 46%;
+	width: 28%;
+	height: 52%;
+	box-sizing: border-box;
+	border: solid #fff;
+	border-width: 0 2.5px 2.5px 0;
+	opacity: 0;
+	transform: translate(-50%, -50%) rotate(45deg) scale(.4);
+	transition: transform .2s ease, opacity .2s ease;
+}
+.color-ui .is-light .color-dot::after {
+	border-color: #1f2937;
+}
+.color-ui .color-item:focus-visible {
+	outline: 2px solid var(--fp-color-accent) !important;
+	outline-offset: 5px;
+}
+
+/* Template 1: round swatches with the color name */
+.param-box.color-meta.color-ui.color-style-1 {
+	display: grid !important;
+	grid-template-columns: repeat(auto-fill, 50px) !important;
+	justify-content: start !important;
+	gap: 16px 6px !important;
+	padding-top: 5px;
+}
+.param-box.color-meta.color-ui.color-style-1 .checkbox-item.color-item {
+	display: flex !important;
+	flex-direction: column;
+	align-items: center;
+	gap: 8px;
+	width: auto !important;
+	height: auto !important;
+	min-width: 0;
+	margin: 0 !important;
+	padding: 0 !important;
+	border: 0 !important;
+	border-radius: 8px !important;
+	outline: 0;
+	background: none !important;
+	box-shadow: none !important;
+	transform: none !important;
+}
+.param-box.color-meta.color-ui.color-style-1 .color-dot {
+	width: 38px;
+	height: 38px;
+}
+.param-box.color-meta.color-ui.color-style-1 .color-name {
+	max-width: 100%;
+	overflow: hidden;
+	color: #475569;
+	font-size: 12px;
+	font-weight: 500;
+	line-height: 1.3;
+	text-align: center;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+.param-box.color-meta.color-ui.color-style-1 .color-item:hover .color-dot {
+	box-shadow: inset 0 0 0 1px rgba(15, 23, 42, .12), 0 0 0 3px #fff, 0 0 0 5px #cbd5e1;
+}
+.param-box.color-meta.color-ui.color-style-1 .color-item.active .color-dot {
+	box-shadow: inset 0 0 0 1px rgba(15, 23, 42, .12), 0 0 0 3px #fff, 0 0 0 5px var(--fp-color-accent);
+}
+.param-box.color-meta.color-ui.color-style-1 .color-item:hover .color-name,
+.param-box.color-meta.color-ui.color-style-1 .color-item.active .color-name {
+	color: #0f172a;
+}
+.param-box.color-meta.color-ui.color-style-1 .color-item.active .color-name {
+	font-weight: 700;
+}
+.param-box.color-meta.color-ui.color-style-1 .color-item.active .color-dot::after {
+	opacity: 1;
+	transform: translate(-50%, -50%) rotate(45deg) scale(1);
+}
+.param-box.color-meta.color-ui.color-style-1 .checkbox-item.color-item::before,
+.param-box.color-meta.color-ui.color-style-1 .checkbox-item.color-item::after {
+	content: none !important;
+}
+
+/* Template 2: cards with name and product count */
+.param-box.color-meta.color-ui.color-style-2 {
+	display: grid !important;
+	grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)) !important;
+	gap: 10px !important;
+}
+.param-box.color-meta.color-ui.color-style-2 .color-option {
+	display: contents;
+}
+.param-box.color-meta.color-ui.color-style-2 .checkbox-item.color-item {
+	display: flex !important;
+	align-items: center;
+	gap: 10px;
+	width: auto !important;
+	height: auto !important;
+	min-width: 0;
+	min-height: 44px;
+	margin: 0 !important;
+	padding: 8px 10px !important;
+	box-sizing: border-box;
+	border: 1px solid #e2e8f0 !important;
+	border-radius: 10px !important;
+	background: #fff !important;
+	box-shadow: none !important;
+	color: #1f2937;
+	font-size: 14px;
+	line-height: 1.3;
+	transition: border-color .18s ease, background-color .18s ease, box-shadow .18s ease;
+}
+.param-box.color-meta.color-ui.color-style-2 .color-dot {
+	width: 24px;
+	height: 24px;
+}
+.param-box.color-meta.color-ui.color-style-2 .color-name {
+	flex: 1 1 auto;
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+.param-box.color-meta.color-ui.color-style-2 .color-item .meta-count {
+	flex: 0 0 auto;
+	width: auto !important;
+	margin: 0;
+	padding: 2px 7px;
+	border-radius: 20px;
+	background: #f1f5f9;
+	color: #475569;
+	font-size: 12px;
+	line-height: 1.4;
+}
+.param-box.color-meta.color-ui.color-style-2 .checkbox-item.color-item:hover {
+	border-color: var(--fp-color-accent) !important;
+	box-shadow: 0 4px 12px rgba(15, 23, 42, .08) !important;
+}
+.param-box.color-meta.color-ui.color-style-2 .checkbox-item.color-item.active {
+	border-color: var(--fp-color-accent) !important;
+	box-shadow: 0 0 0 1px var(--fp-color-accent) !important;
+	font-weight: 600;
+}
+.param-box.color-meta.color-ui.color-style-2 .color-item.active .meta-count {
+	background: var(--fp-color-accent);
+	color: #fff;
+}
+.param-box.color-meta.color-ui.color-style-2 .color-item.active .color-dot::after {
+	opacity: 1;
+	transform: translate(-50%, -50%) rotate(45deg) scale(1);
+}
+
+/* Template 3: checkbox list */
+.param-box.color-meta.color-ui.color-style-3 {
+	display: grid !important;
+	grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)) !important;
+	gap: 6px 10px !important;
+}
+.param-box.color-meta.color-ui.color-style-3 .checkbox-item.color-item {
+	width: auto !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	border: 0 !important;
+	border-radius: 8px !important;
+	transition: background-color .18s ease;
+}
+.param-box.color-meta.color-ui.color-style-3 .checkbox-item.color-item label {
+	display: flex;
+	align-items: center;
+	gap: 9px;
+	width: 100%;
+	min-height: 38px;
+	margin: 0;
+	padding: 0 8px;
+	box-sizing: border-box;
+	color: #1f2937;
+	font-size: 14px;
+	cursor: pointer;
+}
+.param-box.color-meta.color-ui.color-style-3 .color-item input[type="checkbox"] {
+	width: 17px;
+	height: 17px;
+	flex: 0 0 auto;
+	margin: 0;
+	accent-color: var(--fp-color-accent);
+	cursor: pointer;
+}
+.param-box.color-meta.color-ui.color-style-3 .color-dot {
+	width: 20px;
+	height: 20px;
+}
+.param-box.color-meta.color-ui.color-style-3 .checkbox-item.color-item:hover,
+.param-box.color-meta.color-ui.color-style-3 .checkbox-item.color-item.active {
+	background: #f1f5f9 !important;
+}
+.param-box.color-meta.color-ui.color-style-3 .color-item.active .color-name {
+	font-weight: 600;
+}
+@media (prefers-reduced-motion: reduce) {
+	.color-ui .color-item,
+	.color-ui .color-dot::after {
+		transition: none !important;
+	}
+}
+
+/* ---------------------------------------------------------------
+   Size filter: size box (2), cards with count (3), list (4)
+   --------------------------------------------------------------- */
+.param-box.size-meta {
+	--fp-size-accent: var(--filter-primary-color, #1164cb);
+	display: grid !important;
+	gap: 10px !important;
+}
+.size-meta .size-item {
+	position: relative;
+	display: flex;
+	align-items: center;
+	box-sizing: border-box;
+	min-width: 0;
+	color: #1f2937;
+	font-size: 14px;
+	line-height: 1.3;
+	cursor: pointer;
+	transition: border-color .18s ease, background-color .18s ease, box-shadow .18s ease, color .18s ease;
+}
+.size-meta .size-item:focus-visible {
+	outline: 2px solid var(--fp-size-accent);
+	outline-offset: 2px;
+}
+.size-meta .size-item.disable {
+	opacity: .4;
+}
+.size-meta .size-name {
+	flex: 1 1 auto;
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+.size-meta .size-count {
+	flex: 0 0 auto;
+	padding: 2px 7px;
+	border-radius: 20px;
+	background: #f1f5f9;
+	color: #475569;
+	font-size: 12px;
+	line-height: 1.4;
+}
+.size-meta .size-item.active .size-name {
+	font-weight: 600;
+}
+.size-meta .size-item.active .size-count {
+	background: var(--fp-size-accent);
+	color: #fff;
+}
+
+/* Template 2: size box */
+.param-box.size-meta.size-style-2 {
+	grid-template-columns: repeat(auto-fill, minmax(54px, max-content)) !important;
+}
+.size-style-2 .size-item {
+	justify-content: center;
+	min-width: 54px;
+	height: 46px;
+	padding: 0 12px;
+	border: 1.5px solid #dbe3ee;
+	border-radius: 10px;
+	background: #fff;
+	font-size: 15px;
+	font-weight: 600;
+}
+.size-style-2 .size-item:hover {
+	border-color: var(--fp-size-accent);
+	color: var(--fp-size-accent);
+}
+.size-style-2 .size-item.active {
+	border-color: var(--fp-size-accent);
+	background: var(--fp-size-accent);
+	box-shadow: 0 6px 14px rgba(15, 23, 42, .18);
+	color: #fff;
+}
+
+/* Template 3: cards with count */
+.param-box.size-meta.size-style-3 {
+	grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)) !important;
+}
+.size-style-3 .size-item {
+	gap: 10px;
+	min-height: 46px;
+	padding: 7px 10px 7px 7px;
+	border: 1px solid #e2e8f0;
+	border-radius: 10px;
+	background: #fff;
+}
+.size-style-3 .size-code {
+	display: grid;
+	flex: 0 0 auto;
+	place-items: center;
+	min-width: 32px;
+	height: 32px;
+	padding: 0 6px;
+	box-sizing: border-box;
+	border-radius: 7px;
+	background: #eef2f8;
+	font-size: 12px;
+	font-weight: 700;
+	transition: background-color .18s ease, color .18s ease;
+}
+.size-style-3 .size-item:hover {
+	border-color: var(--fp-size-accent);
+	box-shadow: 0 4px 12px rgba(15, 23, 42, .08);
+}
+.size-style-3 .size-item.active {
+	border-color: var(--fp-size-accent);
+	box-shadow: 0 0 0 1px var(--fp-size-accent);
+}
+.size-style-3 .size-item.active .size-code {
+	background: var(--fp-size-accent);
+	color: #fff;
+}
+
+/* Template 4: list */
+.param-box.size-meta.size-style-4 {
+	grid-template-columns: 1fr !important;
+	gap: 2px !important;
+}
+.size-style-4 .size-item {
+	gap: 11px;
+	min-height: 40px;
+	padding: 0 8px;
+	border-radius: 8px;
+}
+.size-style-4 .size-check {
+	position: relative;
+	flex: 0 0 auto;
+	width: 19px;
+	height: 19px;
+	box-sizing: border-box;
+	border: 1.5px solid #b6c2d2;
+	border-radius: 5px;
+	background: #fff;
+}
+.size-style-4 .size-check::after {
+	content: "";
+	position: absolute;
+	left: 50%;
+	top: 44%;
+	width: 5px;
+	height: 10px;
+	box-sizing: border-box;
+	border: solid #fff;
+	border-width: 0 2px 2px 0;
+	opacity: 0;
+	transform: translate(-50%, -50%) rotate(45deg);
+}
+.size-style-4 .size-item:hover,
+.size-style-4 .size-item.active {
+	background: #f1f5f9;
+}
+.size-style-4 .size-item.active .size-check {
+	border-color: var(--fp-size-accent);
+	background: var(--fp-size-accent);
+}
+.size-style-4 .size-item.active .size-check::after {
+	opacity: 1;
+}

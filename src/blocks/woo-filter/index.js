@@ -99,6 +99,10 @@ registerBlockType('filter-plus/woo-filter', {
             type: 'boolean',
             default: true
         },
+        size_template: {
+            type: 'string',
+            default: '1'
+        },
         size_label: {
             type: 'string',
             default: ''
@@ -567,12 +571,21 @@ registerBlockType('filter-plus/woo-filter', {
                         />
 
                         {attributes.size && (
-                            <TextControl
-                                label={__('Size Label', 'filter-plus')}
-                                value={attributes.size_label}
-                                onChange={(value) => setAttributes({ size_label: value })}
-                                placeholder={__('Place Size Label Here', 'filter-plus')}
-                            />
+                            <>
+                                <SelectControl
+                                    label={__('Size Filter Template', 'filter-plus')}
+                                    value={attributes.size_template}
+                                    options={(window.filterPlus?.size_templates || []).map((option) => ({ ...option, disabled: isDisabled() && option.value !== '1' }))}
+                                    onChange={(value) => setAttributes({ size_template: value })}
+                                />
+
+                                <TextControl
+                                    label={__('Size Label', 'filter-plus')}
+                                    value={attributes.size_label}
+                                    onChange={(value) => setAttributes({ size_label: value })}
+                                    placeholder={__('Place Size Label Here', 'filter-plus')}
+                                />
+                            </>
                         )}
 
                         <ToggleControl
